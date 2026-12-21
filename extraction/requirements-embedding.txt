@@ -1,0 +1,5 @@
+huggingface_hub==2.7.0
+neo4j==6.4.1
+numpy==2.5.5
+sentence-transformers==6.3.0
+torch==2.15.0

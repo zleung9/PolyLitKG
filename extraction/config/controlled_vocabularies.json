@@ -1,0 +1,2494 @@
+{
+  "format": "polylitkg-controlled-vocabulary-1",
+  "categories": {
+    "application_area": [
+      {
+        "id": "application_area_df1606afb6a15e9e",
+        "name": "complete-battery cathode material",
+        "definition": "A material used or evaluated as the positive electrode (cathode) in a complete battery cell, rather than in a half-cell or other test configuration.",
+        "aliases": [
+          "cathode material for a complete battery"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "application_area_d2a4840887b4a597",
+        "name": "lithium-metal battery electrolyte",
+        "definition": "An electrolyte used in a lithium-metal battery.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "application_area_686d05c5e0c78d4b",
+        "name": "lithium-ion cell electrolyte membrane",
+        "definition": "An electrolyte membrane used in a lithium-ion cell configuration with minimal liquid electrolyte and LiFePO4 and lithium-metal electrodes.",
+        "aliases": [
+          "lithium-ion cell electrolyte membrane with minimal amount of liquid electrolytes and LiFePO4 & lithium metal electrodes"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      }
+    ],
+    "characterization_method": [
+      {
+        "id": "characterization_method_b928581ff1a6390f",
+        "name": "Cyclic voltammetry (CV)",
+        "definition": "Electrochemical method measuring current as a function of applied potential during cyclic potential sweeps.",
+        "aliases": [
+          "CV",
+          "cyclic voltammetry"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_b267cfc465b82de9",
+        "name": "Fourier transform infrared spectroscopy (FTIR)",
+        "definition": "Vibrational spectroscopy method measuring infrared absorption versus wavenumber to identify chemical bonds and/or functional groups.",
+        "aliases": [
+          "ATR-FTIR",
+          "FTIR",
+          "FTIR spectroscopy",
+          "Fourier transform infrared spectroscopy (FTIR, Spectrum 100, PerkinElmer, Shelton, CT, Massachusetts, USA)"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_38456a75b40cb1e0",
+        "name": "Linear sweep voltammetry (LSV)",
+        "definition": "Electrochemical method measuring current as a function of applied potential during a linear potential sweep.",
+        "aliases": [
+          "LSV",
+          "linear scanning voltammetry (LSV) on an electrochemical workstation (DH7000, Donghua, Jingjiang, China)",
+          "linear sweep voltammetry (LSV)",
+          "linear sweep voltammetry (LSV) in SS/SCE/Li cells",
+          "linear voltammetric scanning (LSV)"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_40730063a8142687",
+        "name": "Scanning electron microscopy (SEM)",
+        "definition": "Electron microscopy method using a focused electron beam to image sample morphology and/or topography.",
+        "aliases": [
+          "FE-SEM",
+          "SEM",
+          "SEM (JSM-6610LV)",
+          "scanning electron microscope (SEM)",
+          "scanning electron microscope (SEM, Phenom spectra G2, Shanghai, China)",
+          "scanning electron microscopy (SEM)"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_954361a7ab8b4a9d",
+        "name": "SEM cross-section imaging",
+        "definition": "Scanning electron microscopy used to image a cross-section of a sample.",
+        "aliases": [
+          "cross-sectional SEM"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_1eff7362510df57c",
+        "name": "Thermogravimetric analysis (TGA)",
+        "definition": "Thermal analysis method measuring sample mass change as a function of temperature and/or time.",
+        "aliases": [
+          "TGA",
+          "thermogravimetric analysis (TGA, NetzschF3Tarsus, Bayern, Germany)"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_4826f270d40892d8",
+        "name": "X-ray diffraction (XRD)",
+        "definition": "Characterization method in which X-rays are diffracted by a sample and the diffraction pattern is used to probe crystalline phase and/or structure.",
+        "aliases": [
+          "X-ray diffraction",
+          "XRD"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_eb19a971edc202e2",
+        "name": "Impedance spectroscopy (IS)",
+        "definition": "Characterization method measuring impedance as a function of applied frequency.",
+        "aliases": [
+          "AC impedance",
+          "AC impedance spectroscopy",
+          "EIS",
+          "EIS impedance spectra",
+          "electrochemical impedance spectra",
+          "electrochemical impedance spectroscopy",
+          "electrochemical impedance spectroscopy (EIS)",
+          "impedance test at room temperature; frequency range 1 to 10^6 Hz; calculated by Equation (2)"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_785ed468ce6fb318",
+        "name": "Lithium plating/stripping cycling",
+        "definition": "Electrochemical cycling that repeatedly plates and strips lithium to assess cycling behavior.",
+        "aliases": [
+          "galvanostatic stripping/plating experiments",
+          "lithium plating/stripping cycling",
+          "lithium plating/stripping test"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_f3756b262900fde8",
+        "name": "Lithium transference test using Li|GPE|Li symmetric cell",
+        "definition": "Electrochemical test using a Li|GPE|Li symmetric cell to evaluate lithium transference.",
+        "aliases": [
+          "lithium transference test using a Li|GPE|Li symmetric cell"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_450d03f7fbebb761",
+        "name": "Rate performance testing",
+        "definition": "Electrochemical characterization measuring cell or electrode performance as a function of applied rate.",
+        "aliases": [
+          "rate performance"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "characterization_method_7adce4f3ecd2e837",
+        "name": "DC polarization",
+        "definition": "Electrochemical method applying direct-current polarization to measure polarization behavior.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_62c5ca8eee040448",
+        "name": "Tensile stress curve measurement",
+        "definition": "Mechanical characterization measuring tensile stress as a function of strain under tensile loading.",
+        "aliases": [
+          "mechanical stress–strain measurement",
+          "stress-strain",
+          "stress-strain curve",
+          "stress-strain curves",
+          "stress-strain testing",
+          "tensile-stress curve"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_b1ab46d8f6a7b19d",
+        "name": "X-ray photoelectron spectroscopy (XPS)",
+        "definition": "Surface-sensitive spectroscopy measuring photoelectron kinetic energy/emission from X-ray-irradiated samples to probe elemental composition and chemical states.",
+        "aliases": [
+          "XPS"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_5ce3e4889270333c",
+        "name": "Differential scanning calorimetry (DSC)",
+        "definition": "Thermal analysis method measuring heat flow into/out of a sample as a function of temperature and/or time.",
+        "aliases": [
+          "DSC"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_d5be7fc24e7c349f",
+        "name": "Inductively coupled plasma atomic emission spectroscopy (ICP-AES)",
+        "definition": "Elemental analysis method using inductively coupled plasma excitation and atomic emission detection to quantify elements.",
+        "aliases": [
+          "ICP-AES"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_fa7543ed1bf0f503",
+        "name": "Galvanostatic cycling",
+        "definition": "Electrochemical cycling under controlled constant current to assess charge/discharge or plating/stripping behavior over cycles.",
+        "aliases": [
+          "galvanostatic cycling"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_ebc37a1bb6229349",
+        "name": "Long-term cycling and charge-discharge testing",
+        "definition": "Electrochemical testing that repeatedly charges and discharges a cell over extended cycling to evaluate capacity retention and cycling stability.",
+        "aliases": [
+          "long-term cycling and charge-discharge"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_5d12df609406d384",
+        "name": "Energy-dispersive X-ray spectroscopy (EDS) mapping",
+        "definition": "Elemental mapping method using energy-dispersive X-ray spectroscopy to spatially resolve elemental distribution in a sample.",
+        "aliases": [
+          "EDS",
+          "EDS mapping"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_8bf6185dbaec3f86",
+        "name": "Photography",
+        "definition": "Optical photographic imaging used to document sample appearance or macroscopic features.",
+        "aliases": [
+          "photographs"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "characterization_method_298bad72254a3c69",
+        "name": "DC polarization and electrochemical impedance spectroscopy (EIS)",
+        "definition": "Combined electrochemical characterization applying direct-current polarization and impedance spectroscopy as a function of frequency.",
+        "aliases": [
+          "AC impedance and DC polarization"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "characterization_method_1c43a8b882878fa9",
+        "name": "n-butyl alcohol absorption test",
+        "definition": "Test measuring absorption of n-butyl alcohol by a sample.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "characterization_method_852a10b356599b52",
+        "name": "Dynamic light scattering (DLS)",
+        "definition": "Light-scattering method measuring particle or macromolecule size distributions via fluctuations in scattered light intensity.",
+        "aliases": [
+          "DLS"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "characterization_method_f7f3eb5f2e7f5ff0",
+        "name": "Bending with tweezers",
+        "definition": "Manual bending manipulation performed with tweezers, likely to assess mechanical flexibility or durability.",
+        "aliases": [
+          "bending with tweezers"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "characterization_method_28d0e5975b2b7e6d",
+        "name": "Button cell assembly and compaction",
+        "definition": "Fabrication procedure assembling and compacting button cells for electrochemical testing.",
+        "aliases": [
+          "button cell assembly and compaction"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "characterization_method_da13777bdc859ebb",
+        "name": "Ignition snapshot time-series imaging",
+        "definition": "Time-resolved snapshot imaging used to record a time series during ignition in air.",
+        "aliases": [
+          "snapshot time series during ignition in air"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "characterization_method_c47a0c86228ee418",
+        "name": "Impedance and cyclic voltammetry testing",
+        "definition": "Combined electrochemical testing performing impedance measurements and cyclic voltammetry using specified testers.",
+        "aliases": [
+          "impedance and CV testing using the Xinwei tester and DH7000 tester"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "characterization_method_f1e4e639ec199e85",
+        "name": "EIS and chronoamperometry (CA)",
+        "definition": "Combined electrochemical characterization applying electrochemical impedance spectroscopy and chronoamperometry.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_248"
+      },
+      {
+        "id": "characterization_method_ab083db962737e10",
+        "name": "Universal tensile testing machine",
+        "definition": "Mechanical testing instrument used to apply tensile loading, typically to measure stress-strain behavior.",
+        "aliases": [
+          "universal tensile testing machine (CMT4104)"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_204"
+      },
+      {
+        "id": "characterization_method_cc2622034d9860b4",
+        "name": "Density functional theory (DFT) calculations",
+        "definition": "Computational method using density functional theory to calculate electronic structure, energetics, or related properties.",
+        "aliases": [
+          "DFT calculations"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_313"
+      },
+      {
+        "id": "characterization_method_8e7220ef2b8c1f0d",
+        "name": "Chronoamperometry (CA)",
+        "definition": "Electrochemical method measuring current as a function of time under a controlled applied potential.",
+        "aliases": [
+          "chronoamperometry"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_313"
+      },
+      {
+        "id": "characterization_method_95f4843e6678cdbd",
+        "name": "Raman spectroscopy",
+        "definition": "Vibrational spectroscopy method measuring inelastic light scattering to identify molecular vibrations and/or structural features.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_313"
+      }
+    ],
+    "component_role": [
+      {
+        "id": "component_role_f9a5f986778864fc",
+        "name": "component",
+        "definition": "A constituent part of a larger material system or device, with no further role specified.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "component_role_af65d1a78688dfbf",
+        "name": "garnet filler",
+        "definition": "A garnet-based material used as a filler component.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "component_role_650be9fe19c5aa3f",
+        "name": "polymer",
+        "definition": "Component that is a polymer.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "component_role_30522ee4062dd7f4",
+        "name": "lithium salt",
+        "definition": "Component that is a lithium salt.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "component_role_eae5f007dc21e908",
+        "name": "ceramic powder",
+        "definition": "Component that is a ceramic material in powder form.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "component_role_21cc808b08d351ca",
+        "name": "polymer matrix",
+        "definition": "The continuous polymer phase that surrounds or binds other constituents in a material.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "component_role_ff82a69c49cc07b6",
+        "name": "inorganic filler",
+        "definition": "An inorganic constituent dispersed in a material, typically to modify properties.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "component_role_15f8e4cdad3c49e4",
+        "name": "copolymerized base component",
+        "definition": "A constituent incorporated into a copolymer as a base component during copolymerization.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "component_role_d5661759f68879ca",
+        "name": "additive",
+        "definition": "A substance incorporated into a material to modify its properties or processing.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_144"
+      },
+      {
+        "id": "component_role_1f783b546cef8079",
+        "name": "binder",
+        "definition": "A constituent added to hold other components together within a material or electrode.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_151"
+      },
+      {
+        "id": "component_role_9e8797817f4637e0",
+        "name": "conductive additive",
+        "definition": "A constituent added to improve electrical conductivity of a material or electrode.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_151"
+      },
+      {
+        "id": "component_role_b23943e529c9da98",
+        "name": "solute",
+        "definition": "A substance dissolved in a solvent to form a solution.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_313"
+      }
+    ],
+    "condition_type": [
+      {
+        "id": "condition_type_14b2fcf9342cba88",
+        "name": "TGA_temperature_range",
+        "definition": "Temperature interval over which thermogravimetric analysis is performed.",
+        "aliases": [
+          "TGA temperature range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_b03ca62742f1b8fd",
+        "name": "atmosphere",
+        "definition": "Specified gaseous composition surrounding the sample during testing.",
+        "aliases": [
+          "H2O",
+          "O2"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_5f95b61aa2154ab0",
+        "name": "current",
+        "definition": "Electrical current applied or measured during testing.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_701c49607816b037",
+        "name": "current_density",
+        "definition": "Electrical current normalized by a specified geometric or mass basis.",
+        "aliases": [
+          "current density"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_879f3cc568c202ad",
+        "name": "cycle_number",
+        "definition": "Count or ordinal index of repeated cycles in a test protocol.",
+        "aliases": [
+          "cycle",
+          "cycle count",
+          "cycle number",
+          "cycle numbers"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_9c73b1c6996786ab",
+        "name": "duration",
+        "definition": "Length of time for which a condition, step, or test is maintained.",
+        "aliases": [
+          "cycling time",
+          "grinding time",
+          "stirring time",
+          "time"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_d02e74980fe079bb",
+        "name": "frequency_range",
+        "definition": "Interval of frequencies applied or measured in a test.",
+        "aliases": [
+          "frequency range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_94dfe69df5e16af3",
+        "name": "heating_rate",
+        "definition": "Rate of temperature change applied during heating.",
+        "aliases": [
+          "heating rate"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_9f78cac1eba4a145",
+        "name": "heating_temperature",
+        "definition": "Temperature to which a sample is heated or maintained during a heating step.",
+        "aliases": [
+          "heating temperature"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_e484c86c50913133",
+        "name": "temperature_range",
+        "definition": "Interval of temperatures applied or measured during a test.",
+        "aliases": [
+          "temperature range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_0c5da3a872e6fa5d",
+        "name": "testing_temperature",
+        "definition": "Temperature at which a test or measurement is performed.",
+        "aliases": [
+          "temperature",
+          "testing temperature"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_d049957f40f6bf6f",
+        "name": "voltage",
+        "definition": "Electrical potential difference applied or measured during testing.",
+        "aliases": [
+          "DC voltage",
+          "applied voltage"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_e217f570b170f19d",
+        "name": "wavenumber_range",
+        "definition": "Interval of wavenumbers applied or measured in a spectroscopic test.",
+        "aliases": [
+          "wavenumber range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "condition_type_6880a2029daff4e4",
+        "name": "liquid_electrolyte_volume",
+        "definition": "Volume of liquid electrolyte used in a test or cell assembly.",
+        "aliases": [
+          "liquid electrolyte volume"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "condition_type_1d9b078206f23522",
+        "name": "two_theta_range",
+        "definition": "Interval of 2θ angles applied or measured in an X-ray diffraction test.",
+        "aliases": [
+          "2θ range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "condition_type_39bfa15aa912eb38",
+        "name": "voltage_range",
+        "definition": "Interval of electrical potential differences applied or measured during testing.",
+        "aliases": [
+          "voltage range",
+          "voltage window"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "condition_type_9300ba48b6a42815",
+        "name": "C_rate",
+        "definition": "Charge or discharge rate normalized to cell capacity, expressed as a multiple of the 1-hour rate.",
+        "aliases": [
+          "C-rate"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "condition_type_32889166651e51bc",
+        "name": "time_range",
+        "definition": "Interval of time over which a test or measurement is performed.",
+        "aliases": [
+          "time range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "condition_type_0d441f35982364e3",
+        "name": "electrolyte",
+        "definition": "Identity or composition of the electrolyte used in a test or cell assembly.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "condition_type_fa99ada72019cbbc",
+        "name": "LLZTO_content",
+        "definition": "Amount or fraction of LLZTO in a sample or formulation.",
+        "aliases": [
+          "HSE LLZTO content",
+          "LLZTO content",
+          "LLZTO loading"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "condition_type_40dfbf34816bd6cb",
+        "name": "rate_sequence",
+        "definition": "Ordered sequence of rates applied during a test protocol.",
+        "aliases": [
+          "rate sequence"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "condition_type_e44659897848bcf3",
+        "name": "PVDF_HFP_PAN_ratio",
+        "definition": "Mass or composition ratio of PVDF-HFP to PAN in a sample or formulation.",
+        "aliases": [
+          "PVDF-HFP:PAN ratio"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "condition_type_97f495ed470138cd",
+        "name": "imaging_mode",
+        "definition": "Mode or modality used for imaging a sample.",
+        "aliases": [
+          "imaging mode"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_b54816e4d6256d23",
+        "name": "constant_voltage_amplitude",
+        "definition": "Amplitude of a constant applied voltage signal used during testing.",
+        "aliases": [
+          "AC potential amplitude",
+          "constant voltage amplitude"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_409bb933a8775156",
+        "name": "scan_rate",
+        "definition": "Rate at which a scan is performed during a measurement (e.g., diffraction, spectroscopic, or electrochemical scan).",
+        "aliases": [
+          "scan rate"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_1265a9a9096c7577",
+        "name": "membrane_radius",
+        "definition": "Radius of a membrane sample or specimen used in testing.",
+        "aliases": [
+          "membrane radius"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_2adb3befc7ad624c",
+        "name": "potential_range",
+        "definition": "Interval of electrical potentials applied or measured during testing.",
+        "aliases": [
+          "potential range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_ba90a997e9ed67f0",
+        "name": "membrane_diameter",
+        "definition": "Diameter of a membrane sample or specimen used in testing.",
+        "aliases": [
+          "membrane diameter"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_14d67578e5c049f3",
+        "name": "cell_configuration",
+        "definition": "Physical or electrochemical cell setup/configuration used during testing.",
+        "aliases": [
+          "cell configuration"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_79eaf5ae4af5ecb7",
+        "name": "heat_treatment_time",
+        "definition": "Duration of a heat-treatment step.",
+        "aliases": [
+          "heat treatment time"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_48933d20ccf2bb77",
+        "name": "heat_treatment_temperature",
+        "definition": "Temperature at which a heat-treatment step is performed.",
+        "aliases": [
+          "heat treatment temperature"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "condition_type_638845124927e1eb",
+        "name": "soaking_time",
+        "definition": "Duration for which a sample is immersed or soaked in a medium.",
+        "aliases": [
+          "soaking time"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "condition_type_0de29fcc2c715d3b",
+        "name": "imaging_modality",
+        "definition": "Technique or physical modality used to acquire an image.",
+        "aliases": [
+          "imaging modality"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "condition_type_65e1fd31ee40c5e3",
+        "name": "humidity",
+        "definition": "Water-vapor content of the surrounding environment during testing or processing.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "condition_type_a7fd52285f1364ab",
+        "name": "flow_rate",
+        "definition": "Rate at which a fluid or gas is supplied during a process or test.",
+        "aliases": [
+          "flow rate"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "condition_type_fddbc4f2d29454cd",
+        "name": "drying_temperature",
+        "definition": "Temperature at which a sample or coating is dried.",
+        "aliases": [
+          "drying temperature"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "condition_type_f9bc6c39c0cf6472",
+        "name": "tip_to_collector_distance",
+        "definition": "Distance between the spinneret tip and the collector in an electrospinning or similar deposition setup.",
+        "aliases": [
+          "tip-to-collector distance"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "condition_type_12c2a9a756c21761",
+        "name": "pellet_diameter",
+        "definition": "Diameter of a pellet sample used in testing.",
+        "aliases": [
+          "pellet diameter"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "condition_type_ca93cd9dc3323fc1",
+        "name": "particle_size",
+        "definition": "Particle size or size distribution specified for a material or test.",
+        "aliases": [
+          "particle size"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "condition_type_2dc00c784e2e0651",
+        "name": "diameter",
+        "definition": "Diameter dimension specified for a sample, component, or test fixture.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "condition_type_7f8e8e631979063e",
+        "name": "dispersant",
+        "definition": "Identity or composition of a dispersant used in a formulation or processing step.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "condition_type_b8ae745be4940201",
+        "name": "sieve_mesh",
+        "definition": "Sieve mesh designation or opening size used for sieving or particle-size classification.",
+        "aliases": [
+          "sieve mesh"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "condition_type_f056575cced68346",
+        "name": "ball_mill_speed",
+        "definition": "Rotational speed of a ball mill during milling.",
+        "aliases": [
+          "ball mill speed"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "condition_type_88272c8166de7c72",
+        "name": "electrochemical_window",
+        "definition": "Potential range over which an electrolyte or electrode material is electrochemically stable or tested.",
+        "aliases": [
+          "electrochemical window"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "condition_type_86cf6ea63979a030",
+        "name": "current_density_step",
+        "definition": "A discrete current-density level or step applied during a test protocol.",
+        "aliases": [
+          "current-density step"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "condition_type_70b9a5f7a0d88a49",
+        "name": "plating_time",
+        "definition": "Duration of a plating step or process.",
+        "aliases": [
+          "plating time"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "condition_type_7fd307fa7b9feb7d",
+        "name": "standing_time",
+        "definition": "Duration for which a sample or cell is left standing under specified conditions.",
+        "aliases": [
+          "standing time"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "condition_type_544b80b7aa569f88",
+        "name": "stripping_time",
+        "definition": "Duration of a stripping step or process.",
+        "aliases": [
+          "stripping time"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "condition_type_eb78a3de81d1205b",
+        "name": "oxygen_concentration",
+        "definition": "Concentration of oxygen in the surrounding environment or gas stream during testing or processing.",
+        "aliases": [
+          "oxygen concentration"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "condition_type_e3e5966e9f3086ae",
+        "name": "current_density_range",
+        "definition": "Interval of current densities applied or measured during testing.",
+        "aliases": [
+          "current-density range"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "condition_type_f7dea0f8dcb01bdd",
+        "name": "moisture_concentration",
+        "definition": "Concentration of moisture or water content in the surrounding environment or gas stream during testing or processing.",
+        "aliases": [
+          "moisture concentration"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "condition_type_979bf768a15c7b1c",
+        "name": "scale_bar",
+        "definition": "Length reference or scale bar used to calibrate or interpret image dimensions.",
+        "aliases": [
+          "scale bar"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_151"
+      },
+      {
+        "id": "condition_type_3dfe860146d79e44",
+        "name": "SN_content",
+        "definition": "Amount or fraction of SN in a sample or formulation.",
+        "aliases": [
+          "SN content"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_314"
+      }
+    ],
+    "preparation_action": [
+      {
+        "id": "preparation_action_fd2155ce37669cb1",
+        "name": "addition",
+        "definition": "Introducing a substance into a mixture or container.",
+        "aliases": [
+          "ETPTA and HMPP added and stirred",
+          "LLZTO added and stirred",
+          "add AIBN initiator",
+          "add LATP until a uniform solution is obtained",
+          "add LATP until uniform solution",
+          "add LiBF_4 and stir",
+          "add PEG and sonicate",
+          "add SN to polymer solution",
+          "added",
+          "added SN and LAWTP into PVDF-HFP polymer to form solid composite electrolyte",
+          "added into",
+          "adding",
+          "adding a mixture of distilled water and ammonia solution to absolute ethanol",
+          "adding tetraethyl orthosilicate and absolute ethanol solution drop by drop",
+          "addition of a mixture of distilled water and ammonia solution to absolute ethanol under constant stirring",
+          "dropped zirconyl chloride",
+          "dropwise addition of tetraethyl orthosilicate and absolute ethanol solution to initiate hydrolysis under strong agitation",
+          "incorporate IPTS",
+          "incorporate LATP powders into PPALx",
+          "introduce LAWTP powders and stir",
+          "introducing LLZTO powder into PPE",
+          "introducing various amounts of LAWTP electrolyte powder into PVDF-HFP polymer matrixes",
+          "synchronously dropped"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_cb3f6a2201295152",
+        "name": "assembly",
+        "definition": "Joining components into an assembled device or stack.",
+        "aliases": [
+          "assemble 2032-coin cell",
+          "assemble flexible LMBs based on CPE(PVAc)",
+          "assemble symmetric SS/SCE/SS cells",
+          "assembled",
+          "assembled cells inside argon-filled glovebox"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_6d5c2f7597aaf6f9",
+        "name": "cutting",
+        "definition": "Mechanical cutting or severing of a material.",
+        "aliases": [
+          "cut",
+          "cut iHSE membranes into disks",
+          "cut into small discs",
+          "punched",
+          "punched into disks"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_796dc7f584f5b245",
+        "name": "vacuum oven drying",
+        "definition": "Drying in a vacuum drying oven.",
+        "aliases": [
+          "dried electrode in vacuum oven",
+          "dried in a vacuum drying oven",
+          "vacuum dried",
+          "vacuum drying",
+          "vacuum-dried",
+          "vacuum-dry electrolyte membrane"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_c05e961858c3276d",
+        "name": "drying",
+        "definition": "Removing solvent or moisture by drying.",
+        "aliases": [
+          "dried"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_d3ea2b1148cd38b4",
+        "name": "grinding",
+        "definition": "Reducing particle size by mechanical grinding.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_d661ba4106971e22",
+        "name": "organic-liquid-electrolyte immersion",
+        "definition": "Immersing a sample in an organic liquid electrolyte.",
+        "aliases": [
+          "immersed in organic liquid electrolyte"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_fd1956061a10d322",
+        "name": "immersion precipitation",
+        "definition": "Immersion-induced precipitation or phase inversion.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_801012d279724414",
+        "name": "casting and spreading onto a substrate",
+        "definition": "Pouring a liquid or slurry onto a substrate and manually spreading it evenly with a spatula to form a layer.",
+        "aliases": [
+          "blade-casting",
+          "poured onto a PTFE sheet and evenly spread with a spatula"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_c558886737308b78",
+        "name": "stirring",
+        "definition": "Agitating a mixture or liquid with a stirrer to promote mixing or dispersion.",
+        "aliases": [
+          "constantly stirred",
+          "stir",
+          "stirred"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_5a59007aa3f9ec4f",
+        "name": "transferring",
+        "definition": "Moving a material or sample from one location or container to another.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "preparation_action_ebc6b0ab672b9647",
+        "name": "pellet pressing and sintering",
+        "definition": "Pressing a powder into green pellets and subsequently sintering them.",
+        "aliases": [
+          "pressed into green pellets and then sintered"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_c947b0c39c85520b",
+        "name": "solution casting",
+        "definition": "Forming a film or layer by casting a solution onto a substrate.",
+        "aliases": [
+          "cast",
+          "simple solution casting",
+          "solution-casting"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_ce86d190bcef59d1",
+        "name": "storage",
+        "definition": "Keeping a material or sample under specified storage conditions.",
+        "aliases": [
+          "stored"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_8cd8eea64ae08927",
+        "name": "sintering",
+        "definition": "Heating a powder compact or material to densify or consolidate it.",
+        "aliases": [
+          "calcined",
+          "recalcination",
+          "sintered"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_6d86cec2ae2570ee",
+        "name": "ball milling and pressing",
+        "definition": "Ball-milling a material and then pressing it.",
+        "aliases": [
+          "ball-milled and pressed"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_ef2eb24fb9326871",
+        "name": "grinding and heat treatment",
+        "definition": "Mechanically grinding a material and subsequently applying a heat treatment.",
+        "aliases": [
+          "ground and heat-treated"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_43af13e6c149436d",
+        "name": "ball milling, vacuum drying, and calcination",
+        "definition": "Ball-milling a material, vacuum-drying it, and then calcining it.",
+        "aliases": [
+          "ball-milled, vacuum-dried and calcined"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_e31be5e96dacf85d",
+        "name": "dissolution",
+        "definition": "Dissolving one or more solutes in a solvent to form a solution.",
+        "aliases": [
+          "dissolve PVDF-HFP in NMP with magnetic stirring",
+          "dissolved"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "preparation_action_10285fd72da58a04",
+        "name": "UV-curing blend cross-linking with filler incorporation",
+        "definition": "Blending polymers, cross-linking them via UV curing with a cross-linker, and incorporating an inorganic filler.",
+        "aliases": [
+          "blending PVDF-HFP and PAN via UV curing, cross-linking with ETPTA, and incorporating LLZTO"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "preparation_action_3e73ff99ab1b7308",
+        "name": "spinning and immersion precipitation",
+        "definition": "Combining spinning with immersion-induced precipitation or phase inversion.",
+        "aliases": [
+          "spinning cum immersion precipitation"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "preparation_action_e6f5579e0e543ed1",
+        "name": "heat treatment",
+        "definition": "Applying a thermal treatment to a material or sample.",
+        "aliases": [
+          "heat-treated"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "preparation_action_579db656367c52f9",
+        "name": "electrospinning",
+        "definition": "Forming fibers or a fibrous membrane by electrospinning a polymer solution or melt.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "preparation_action_7bc98768099bf4b5",
+        "name": "incorporation into electrospun membrane",
+        "definition": "Incorporating a substance into an electrospun fibrous membrane during or as part of membrane fabrication.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "preparation_action_5eebaab499d04ce8",
+        "name": "ball milling",
+        "definition": "Reducing particle size or mixing powders using a ball mill.",
+        "aliases": [
+          "ball-milled",
+          "mixed by high-energy ball milling",
+          "reball milling"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_42d2b6a562ce380b",
+        "name": "casting and drying",
+        "definition": "Forming a film or layer by casting a solution or slurry and then drying it.",
+        "aliases": [
+          "cast and dry viscous solution"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_5b77f798a8c6da02",
+        "name": "pellet pressing",
+        "definition": "Pressing a powder or material into a pellet.",
+        "aliases": [
+          "pressed into pellets"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_afc96b8dfe8773cf",
+        "name": "moving to glove box for storage",
+        "definition": "Transferring a sample into a glove box and keeping it there for storage.",
+        "aliases": [
+          "moved to a glove box for storage"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_d85f18cd6f028a7b",
+        "name": "polarization",
+        "definition": "Applying an electric polarization treatment to a material or device.",
+        "aliases": [
+          "polarized"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_d204f664aa0c1e48",
+        "name": "dissolution and stirring",
+        "definition": "Dissolving a solute in solvent while stirring.",
+        "aliases": [
+          "dissolved and stirred"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_125bdf1048c7edc5",
+        "name": "ball milling in isopropanol",
+        "definition": "Ball-milling a material in isopropanol.",
+        "aliases": [
+          "ball-milled in isopropanol"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_86a02998980c446a",
+        "name": "grinding and ultrasonication",
+        "definition": "Mechanically grinding a material and then applying ultrasonication.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_f1f738e3f3159dc9",
+        "name": "covering with porous tin foil during drying",
+        "definition": "Placing porous tin foil over a sample while it is dried.",
+        "aliases": [
+          "covered with porous tin foil during drying"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "preparation_action_b637bbbb6778d03b",
+        "name": "sieving",
+        "definition": "Separating or classifying particles by passing them through a sieve.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "preparation_action_ca11cb586687e8a8",
+        "name": "grinding and sieving",
+        "definition": "Mechanically grinding a material and then passing it through a sieve.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "preparation_action_fe0695413d18bdf9",
+        "name": "in-situ melt-casting",
+        "definition": "Forming a material by casting while in a melt state in situ.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "preparation_action_a968e8c3598f3210",
+        "name": "annealing and calcination",
+        "definition": "Applying an annealing heat treatment followed by calcination.",
+        "aliases": [
+          "annealing and calcining"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "preparation_action_6724566bac829088",
+        "name": "solid-phase precursor weighing",
+        "definition": "Weighing solid precursor materials before synthesis or mixing.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "preparation_action_3b26389cc56cd7c9",
+        "name": "in-situ polymerization",
+        "definition": "Polymerizing monomers in place within a mixture or device.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "preparation_action_f50c7d5b2e9b836c",
+        "name": "PPALO electrolyte synthesis",
+        "definition": "Synthesizing a PPALO electrolyte material.",
+        "aliases": [
+          "synthesize PPALO electrolyte"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "preparation_action_dbac6cc62e1a1c57",
+        "name": "monomer feeding ratio setting",
+        "definition": "Setting the feeding ratio of a monomer in a formulation.",
+        "aliases": [
+          "set AMPS monomer feeding ratio"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "preparation_action_858e6245fa7af8e5",
+        "name": "purging and agitating mixture solution",
+        "definition": "Purging a mixture solution with gas and agitating it.",
+        "aliases": [
+          "purge and agitate mixture solution"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "preparation_action_b755763f88316e87",
+        "name": "feed ratio setting",
+        "definition": "Setting the feed ratio of monomers or polymers in a formulation.",
+        "aliases": [
+          "set feed ratio of PVDF-HFP to PEGMEMA"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "preparation_action_3d8b77c0b05452cb",
+        "name": "conventional solid-phase synthesis",
+        "definition": "Synthesizing a material via conventional solid-phase methods.",
+        "aliases": [
+          "synthesized via conventional solid-phase methods"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      },
+      {
+        "id": "preparation_action_6187732e0cb5ac12",
+        "name": "UV-initiated polymerization",
+        "definition": "Polymerizing monomers or cross-linkers by UV-initiated reaction within a polymer matrix.",
+        "aliases": [
+          "UV-initiated polymerization of ETPTA in PVDF-HFP"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_248"
+      },
+      {
+        "id": "preparation_action_83109e7a334bd3e6",
+        "name": "ultrasonic dispersion",
+        "definition": "Dispersing a material in a medium using ultrasonic agitation.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_144"
+      },
+      {
+        "id": "preparation_action_03d0cab8b9afed80",
+        "name": "centrifugation, washing, and drying",
+        "definition": "Sequential centrifugation, washing, and drying of a material or sample.",
+        "aliases": [
+          "centrifugation, washing and drying"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_144"
+      },
+      {
+        "id": "preparation_action_c7f982d828f9af2d",
+        "name": "pH adjustment",
+        "definition": "Adjusting the pH of a solution or mixture.",
+        "aliases": [
+          "adjusted pH"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_204"
+      },
+      {
+        "id": "preparation_action_9309911bae82e3a4",
+        "name": "collecting and drying",
+        "definition": "Collecting a product or sample and then drying it.",
+        "aliases": [
+          "collected and dried"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_204"
+      },
+      {
+        "id": "preparation_action_1b2643bd84ac1fa3",
+        "name": "sealed reactor heating",
+        "definition": "Heating a reaction mixture inside a sealed reactor.",
+        "aliases": [
+          "heated sealed reactor"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_204"
+      },
+      {
+        "id": "preparation_action_0d8ec033703b41e1",
+        "name": "mixing",
+        "definition": "Combining substances to form a mixture.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_151"
+      },
+      {
+        "id": "preparation_action_83388b7731a64ad3",
+        "name": "coating",
+        "definition": "Applying a layer of material onto a substrate or surface.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_151"
+      },
+      {
+        "id": "preparation_action_c9d4fdec36ebbdd0",
+        "name": "liquid electrolyte film placement",
+        "definition": "Placing a liquid electrolyte film (LEF) between an electrolyte and an electrode.",
+        "aliases": [
+          "drop LEF between electrolyte and electrode"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_151"
+      },
+      {
+        "id": "preparation_action_088a783b738cc151",
+        "name": "liquid electrolyte film dripping onto membrane",
+        "definition": "Dripping a small amount of liquid electrolyte film onto both sides of a membrane.",
+        "aliases": [
+          "dripping a small amount of LEF on both sides of the membrane"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_151"
+      }
+    ],
+    "sample_class": [
+      {
+        "id": "sample_class_050373abb02badf3",
+        "name": "sample",
+        "definition": "A material specimen or portion of material under study.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "sample_class_65e2b6659f6aaeb8",
+        "name": "device",
+        "definition": "A fabricated functional device or device structure.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "sample_class_dcf85109e203fdc3",
+        "name": "device_configuration",
+        "definition": "A specific arrangement, architecture, or setup of a fabricated device or device structure.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_127"
+      }
+    ],
+    "scientific_property": [
+      {
+        "id": "scientific_property_99a3d3ad2fcf0d26",
+        "name": "Cyclic voltammetry curve",
+        "definition": "Current versus potential curve obtained by cyclic voltammetry.",
+        "aliases": [
+          "CV curve"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_7107afe9d05419fd",
+        "name": "Cyclic voltammetry peak current comparison",
+        "definition": "Comparison of peak current values extracted from cyclic voltammetry curves.",
+        "aliases": [
+          "CV peak current comparison"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_beda1850098da829",
+        "name": "FT-IR spectral pattern",
+        "definition": "Fourier-transform infrared spectral pattern, typically absorbance or transmittance versus wavenumber, used to identify vibrational features.",
+        "aliases": [
+          "FT-IR patterns",
+          "FTIR spectrum"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_439d7923466a43a3",
+        "name": "LATP P-O stretching and O-P-O bending vibrational bands",
+        "definition": "Vibrational bands assigned to P-O stretching and O-P-O bending modes of LATP.",
+        "aliases": [
+          "LATP P-O stretching and O-P-O bending bands"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_ea55952d9d03001b",
+        "name": "LATP and PVDF-HFP characteristic FTIR peaks after LATP addition",
+        "definition": "FTIR peaks characteristic of LATP and PVDF-HFP observed after LATP addition.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_bb1d7dd906d0378b",
+        "name": "Li+ transference number",
+        "definition": "Fraction of total ionic current carried by Li+ in an electrolyte.",
+        "aliases": [
+          "Li+ migration number",
+          "Li-ion transference number",
+          "Li-ion transmission number",
+          "Li⁺ transference number",
+          "lithium ion transference number",
+          "lithium transference number",
+          "lithium-ion transfer number",
+          "lithium-ion transference number",
+          "lithium-ion transmission number",
+          "tLi+",
+          "tLi⁺",
+          "t_Li+",
+          "t_Li⁺",
+          "transmission number",
+          "锂离子迁移数"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_7f0b25ce93bbfac9",
+        "name": "Nyquist plot",
+        "definition": "Plot of imaginary versus real impedance obtained from electrochemical impedance spectroscopy.",
+        "aliases": [
+          "Cole-Cole impedance plot"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_c21fe279edcfa33f",
+        "name": "PVDF-HFP FTIR peak intensity/breadth and relative beta/alpha-phase intensity",
+        "definition": "FTIR-derived intensity and breadth of PVDF-HFP characteristic peaks plus the relative intensity between beta-phase and alpha-phase features.",
+        "aliases": [
+          "PVDF-HFP characteristic peak intensity and breadth; relative β-phase vs α-phase intensity"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_3758052359449e89",
+        "name": "XRD peaks at indexed crystal planes (012), (104), (113), (024), (410)",
+        "definition": "X-ray diffraction peaks indexed to the specified crystal planes/surfaces (012), (104), (113), (024), and (410), including reported peak positions/intensities.",
+        "aliases": [
+          "XRD diffraction peaks at crystal surfaces (012), (104), (113), (024), and (410)"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_f1ea9b465b4eaf0a",
+        "name": "XRD pattern matching",
+        "definition": "Comparison of an observed X-ray diffraction pattern with reference patterns to assess phase identity or match.",
+        "aliases": [
+          "XRD pattern match"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_61a1afe0b52bdcb1",
+        "name": "X-ray diffraction pattern",
+        "definition": "Diffracted intensity versus scattering angle or 2θ obtained by X-ray diffraction.",
+        "aliases": [
+          "XRD",
+          "XRD pattern",
+          "XRD patterns",
+          "XRD peaks",
+          "diffraction peaks"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_210c53d08d521789",
+        "name": "Capacity retention rate",
+        "definition": "Fraction or percentage of initial capacity retained after a specified cycling or aging protocol.",
+        "aliases": [
+          "capacity retention rate"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_c651d5067d65c6b2",
+        "name": "Dimensional stability",
+        "definition": "Ability of a material to maintain its dimensions under specified conditions.",
+        "aliases": [
+          "dimensional stability"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_31e46dd998fa7d76",
+        "name": "Discharge capacity",
+        "definition": "Capacity delivered during discharge of an electrochemical cell, typically expressed in mAh or mAh g−1.",
+        "aliases": [
+          "discharge capacity",
+          "specific discharge capacity"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_40270677022d0d3e",
+        "name": "Discharge capacity comparison",
+        "definition": "Comparison of discharge capacity values among samples or test conditions.",
+        "aliases": [
+          "discharge capacity comparison",
+          "rate-performance capacity ranking"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_829770c46938cd19",
+        "name": "Electrochemical window",
+        "definition": "Potential range over which an electrolyte or electrode material remains electrochemically stable, bounded by oxidation and reduction limits.",
+        "aliases": [
+          "electrochemical stability window",
+          "electrochemical window"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_485a4944b10cf7e4",
+        "name": "Electrolyte uptake",
+        "definition": "Amount or fraction of electrolyte absorbed by a material, typically determined gravimetrically.",
+        "aliases": [
+          "electrolyte uptake",
+          "liquid electrolyte uptake"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_da0caf614009c36a",
+        "name": "Flexibility",
+        "definition": "Ability of a material or component to bend or deform without failure.",
+        "aliases": [
+          "flexibility"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_5a245557266f5ea4",
+        "name": "Interface stability at lithium anode",
+        "definition": "Stability of the interface between a lithium metal anode and adjacent electrolyte or electrode under specified conditions.",
+        "aliases": [
+          "interface stability at the lithium anode"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_936bc0bcf7739bc7",
+        "name": "Ionic conductivity",
+        "definition": "Ionic charge transport property of a material or electrolyte, typically reported in S cm−1.",
+        "aliases": [
+          "ion conductivity",
+          "ionic conductivity"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_450d47351bb3c3cf",
+        "name": "Morphology",
+        "definition": "Shape, size, arrangement, and surface structure of material features as observed by imaging or microscopy.",
+        "aliases": [
+          "morphology",
+          "phase morphology",
+          "surface morphology"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_bdc34995f4841361",
+        "name": "Cyclic voltammetry oxidation and reduction peak area",
+        "definition": "Integrated area of oxidation and reduction peaks in cyclic voltammetry curves.",
+        "aliases": [
+          "oxidation and reduction peak area"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_d17f3b92c4fb5371",
+        "name": "Physical phase composition",
+        "definition": "Identity and/or relative amounts of physical phases present in a sample.",
+        "aliases": [
+          "physical phases"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_6358e3f1e3b116e9",
+        "name": "Polarization voltage fluctuation",
+        "definition": "Variation or fluctuation of polarization voltage under specified electrochemical conditions.",
+        "aliases": [
+          "polarization voltage fluctuation"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_6e99a817514a6f98",
+        "name": "Pore size",
+        "definition": "Characteristic dimension or distribution of pore dimensions in a material.",
+        "aliases": [
+          "pore size",
+          "pores"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_8d2d7241c78c22f7",
+        "name": "Redox peak height",
+        "definition": "Height or current magnitude of oxidation/reduction peaks in voltammetry curves.",
+        "aliases": [
+          "redox peak height"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_ec8f6eeb0e1a1644",
+        "name": "Specific capacity",
+        "definition": "Capacity normalized per unit mass of active material, typically expressed in mAh g−1; the charge/discharge basis must be specified separately.",
+        "aliases": [
+          "specific capacity"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_97120e8b5f7eec0d",
+        "name": "Stable cycling duration",
+        "definition": "Time or number of cycles over which a cell maintains stable electrochemical performance under specified cycling conditions.",
+        "aliases": [
+          "stable cycling duration"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_5c4d0c7639731829",
+        "name": "Stress",
+        "definition": "Mechanical stress, force per unit area within a material under specified loading conditions.",
+        "aliases": [
+          "stress"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_16426dbe375b48de",
+        "name": "Symmetric stretching of -CF2-",
+        "definition": "Vibrational mode assigned to symmetric stretching of the -CF2- group, typically observed in infrared or Raman spectra.",
+        "aliases": [
+          "symmetric stretching of -CF2-"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_737ccfd73c7ac814",
+        "name": "Thermal decomposition temperature",
+        "definition": "Temperature at which thermal decomposition occurs or begins under specified conditions.",
+        "aliases": [
+          "decomposition temperature",
+          "thermal decomposition temperature"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_e35eb76d90ae69c8",
+        "name": "Thermal stability",
+        "definition": "Ability of a material or cell to retain its properties or structure under thermal exposure; conditions and metric must be specified.",
+        "aliases": [
+          "thermal stability"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_02e75749d897d14a",
+        "name": "Time to short circuit",
+        "definition": "Elapsed time until a short circuit occurs under specified test conditions.",
+        "aliases": [
+          "time to short circuit"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_b6deaf0b19d6dbc2",
+        "name": "Voltage",
+        "definition": "Electric potential difference measured or reported under specified conditions.",
+        "aliases": [
+          "polarization voltage",
+          "voltage"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_b954cdc34f6d50e8",
+        "name": "Voltage-capacity profile",
+        "definition": "Voltage plotted as a function of capacity during charge or discharge.",
+        "aliases": [
+          "charge-discharge profile",
+          "charge–discharge voltage profiles",
+          "voltage-capacity profile"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_50bc715c95f6a8f5",
+        "name": "Voltage-time cycling profile",
+        "definition": "Voltage recorded as a function of time during electrochemical cycling.",
+        "aliases": [
+          "Li plating/stripping voltage profile",
+          "plotted voltage-time trace",
+          "voltage-time cycling",
+          "voltage-time profile"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_5b8a4df2b727ef5f",
+        "name": "Weight loss",
+        "definition": "Amount or mass lost by a sample under specified conditions, such as thermal exposure or aging.",
+        "aliases": [
+          "weight loss"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_f876d170ade13320",
+        "name": "Weight-loss profile",
+        "definition": "Recorded dependence of sample weight loss on a variable such as temperature or time under specified conditions.",
+        "aliases": [
+          "TGA curve",
+          "TGA profile",
+          "weight-loss profile"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_29101464a6313f25",
+        "name": "α-phase CF2 bending/backbone bending and CH2 rocking/twisting vibrational bands",
+        "definition": "Vibrational bands assigned to α-phase CF2 bending, backbone bending, CH2 rocking, and CH2 twisting modes, typically observed in infrared or Raman spectra.",
+        "aliases": [
+          "α-phase CF2 bending/backbone bending, CH2 rocking, and CH2 twisting bands"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_b2acbc9f27379ea4",
+        "name": "β-phase characteristic absorption bands",
+        "definition": "Absorption bands characteristic of the β phase, typically observed in infrared spectra.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_267"
+      },
+      {
+        "id": "scientific_property_2d3ae12620763d9c",
+        "name": "Microstructure",
+        "definition": "Internal structural arrangement of phases, grains, domains, or defects in a material as observed or inferred.",
+        "aliases": [
+          "microstructure"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_b7f804447d64ff7d",
+        "name": "Tensile stress",
+        "definition": "Mechanical stress applied in tension, expressed as force per unit area under specified loading conditions.",
+        "aliases": [
+          "tensile stress"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_f18ebb34d0b53f94",
+        "name": "AC impedance spectrum",
+        "definition": "Impedance response as a function of frequency obtained by AC electrochemical impedance spectroscopy, including Nyquist and/or Bode representations.",
+        "aliases": [
+          "AC impedance spectra",
+          "electrochemical impedance spectra",
+          "impedance",
+          "impedance before and after polarization"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_ff7e5da0765fe55a",
+        "name": "Cycling stability",
+        "definition": "Ability of a cell or material to maintain electrochemical performance over repeated charge/discharge cycling under specified conditions.",
+        "aliases": [
+          "cycling stability"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_7fc17562b64318eb",
+        "name": "Crystalline melting peak",
+        "definition": "Thermal peak corresponding to melting of crystalline domains, typically observed by DSC.",
+        "aliases": [
+          "crystalline melting peak"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_59e60bb947afa99f",
+        "name": "DSC curves",
+        "definition": "Differential scanning calorimetry curves of heat flow versus temperature or time.",
+        "aliases": [
+          "DSC heating curve labeled temperature"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_790a242849d4edf2",
+        "name": "Tensile strength",
+        "definition": "Maximum tensile stress a material withstands before failure under specified loading conditions.",
+        "aliases": [
+          "tensile strength"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_1bf9ca56188694a7",
+        "name": "Crystal structure",
+        "definition": "Arrangement of atoms, ions, or molecules in a crystalline solid, including lattice and phase structure.",
+        "aliases": [
+          "crystal structure"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_f41924371f6ee094",
+        "name": "Breaking elongation",
+        "definition": "Elongation or strain at break under specified tensile loading conditions.",
+        "aliases": [
+          "breaking elongation"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_7a760580fa228022",
+        "name": "Photograph appearance",
+        "definition": "Visual appearance of a sample as shown in a photograph, including color and macroscopic form.",
+        "aliases": [
+          "photograph appearance"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_20a7572180f9ef54",
+        "name": "Long-term cycling plot",
+        "definition": "Plot of electrochemical performance versus cycle number or time over extended cycling.",
+        "aliases": [
+          "discharge capacity versus cycle number",
+          "long-term cycling performance",
+          "long-term cycling plot"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_589ded0d6b534935",
+        "name": "Activation energy",
+        "definition": "Energy barrier for a thermally activated process, as reported or labeled for the material or cell.",
+        "aliases": [
+          "activation energy label"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_824d618b0cf8b771",
+        "name": "Elemental composition",
+        "definition": "Identity and/or relative amounts of elements present in a sample.",
+        "aliases": [
+          "elemental composition"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_be5bdb1a02bb8a01",
+        "name": "DC polarization curve",
+        "definition": "Current or current density versus time (or applied DC polarization condition) recorded during DC polarization measurement.",
+        "aliases": [
+          "DC polarization curves"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_e7a22e11daf211ed",
+        "name": "Cross-sectional thickness",
+        "definition": "Thickness of a sample or component measured in cross-section.",
+        "aliases": [
+          "cross-sectional thickness"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_9087ff69729802cc",
+        "name": "Initial and steady-state current comparison",
+        "definition": "Comparison of initial current I0 and steady-state current I1 measured during polarization.",
+        "aliases": [
+          "initial current I0 and steady-state current I1"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_002"
+      },
+      {
+        "id": "scientific_property_80e4168891be8860",
+        "name": "Mass loss rate",
+        "definition": "Rate of mass loss of a sample under specified conditions, such as thermal exposure or time.",
+        "aliases": [
+          "mass loss rate"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "scientific_property_092e72ba7850603d",
+        "name": "Tensile strength and elongation at break",
+        "definition": "Combined tensile strength and elongation-at-break values under specified tensile loading.",
+        "aliases": [
+          "tensile strength and elongation at break"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "scientific_property_913b652d26534e8c",
+        "name": "Decomposition temperature and mass loss at 800 °C",
+        "definition": "Thermal decomposition temperature together with the mass loss measured at 800 °C.",
+        "aliases": [
+          "decomposition temperature and mass loss at 800 °C"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "scientific_property_60114e4432e11a9f",
+        "name": "XPS spectra",
+        "definition": "Photoelectron intensity versus binding energy obtained by X-ray photoelectron spectroscopy.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "scientific_property_78a6c61b63e0e1f5",
+        "name": "Curing step",
+        "definition": "A processing step in which a material is cured under specified conditions.",
+        "aliases": [
+          "curing step"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "scientific_property_0910ee0d817b8f74",
+        "name": "CV scan rate",
+        "definition": "Potential sweep rate used in cyclic voltammetry.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "scientific_property_50bbf2b11c5676d4",
+        "name": "LSV profiles",
+        "definition": "Current versus potential profiles obtained by linear sweep voltammetry.",
+        "aliases": [
+          "linear sweep voltammetry profile"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_119"
+      },
+      {
+        "id": "scientific_property_f7ac167958cbda86",
+        "name": "Thermal shrinkage",
+        "definition": "Dimensional contraction of a material upon heating under specified conditions.",
+        "aliases": [
+          "thermal shrinkage"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "scientific_property_723cc487b8034898",
+        "name": "Crystallinity",
+        "definition": "Degree or fraction of crystalline order in a material.",
+        "aliases": [
+          "crystallinity"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "scientific_property_a766c1af120afeb0",
+        "name": "Electrolyte leakage",
+        "definition": "Loss or escape of electrolyte from a cell or material under specified conditions.",
+        "aliases": [
+          "electrolyte leakage"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "scientific_property_6a15c468c8922a42",
+        "name": "Porosity",
+        "definition": "Fraction or amount of void space within a material.",
+        "aliases": [
+          "porosity"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "scientific_property_cc5ceb88a71492d3",
+        "name": "Amorphicity",
+        "definition": "Degree or extent to which a material lacks long-range crystalline order.",
+        "aliases": [
+          "amorphicity"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "scientific_property_4638c36c18c4fcbe",
+        "name": "XRD peak position",
+        "definition": "Angular position (e.g., 2θ) of a diffraction peak in an X-ray diffraction pattern.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "scientific_property_cdbf901c0d120706",
+        "name": "XRD peak intensity",
+        "definition": "Intensity of a diffraction peak in an X-ray diffraction pattern.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_099"
+      },
+      {
+        "id": "scientific_property_f6048c3f7a4918aa",
+        "name": "Bulk resistance",
+        "definition": "Ohmic or bulk resistance of a material, electrolyte, or cell component, typically extracted from impedance measurements.",
+        "aliases": [
+          "bulk resistance"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "scientific_property_429ba7cfe8b6b0d9",
+        "name": "Char yield",
+        "definition": "Residual mass fraction remaining after thermal treatment, typically reported from thermogravimetric analysis.",
+        "aliases": [
+          "char yield"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "scientific_property_8748409e7a2fb30a",
+        "name": "Average molecular weight",
+        "definition": "Average molecular mass of a polymer or molecular sample, with the averaging basis to be specified.",
+        "aliases": [
+          "average molecular weight"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_012"
+      },
+      {
+        "id": "scientific_property_ce60d57452bbeefd",
+        "name": "Rate performance",
+        "definition": "Electrochemical performance as a function of applied current density or rate, typically capacity versus rate.",
+        "aliases": [
+          "rate performance"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_e15dda107f501efc",
+        "name": "Cycling performance",
+        "definition": "Electrochemical performance retained or evolved over repeated charge/discharge cycling under specified conditions.",
+        "aliases": [
+          "cycling performance"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_02ed9173fffc9497",
+        "name": "Coulombic efficiency",
+        "definition": "Ratio of discharge capacity to charge capacity for an electrochemical cell under specified cycling conditions.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_b662d1f278997b4a",
+        "name": "Cycling test condition",
+        "definition": "Specified conditions under which electrochemical cycling is performed, such as current density, voltage range, temperature, or cycle number.",
+        "aliases": [
+          "cycling test condition"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_6d2662ed8bdc7f17",
+        "name": "Current-density sequence",
+        "definition": "Ordered sequence of applied current densities used in an electrochemical test protocol.",
+        "aliases": [
+          "current-density sequence"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_0162fca346883a29",
+        "name": "Residual weight at 800 °C",
+        "definition": "Mass remaining after heating a sample to 800 °C under specified conditions, often from thermogravimetric analysis.",
+        "aliases": [
+          "residual weight at 800 °C"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_18e849651c823f62",
+        "name": "Linear sweep voltammetry scan rate",
+        "definition": "Potential sweep rate used in linear sweep voltammetry.",
+        "aliases": [
+          "linear sweep voltammetry scan rate"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_5c2a4db134f82120",
+        "name": "Color",
+        "definition": "Visual color of a sample as observed or reported.",
+        "aliases": [
+          "color"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_022"
+      },
+      {
+        "id": "scientific_property_6a375cb8a6ff6e4c",
+        "name": "Role in preparation schematic",
+        "definition": "Function or role assigned to a component or step within a preparation schematic.",
+        "aliases": [
+          "role in preparation schematic"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "scientific_property_5075cdd22a1a0e4f",
+        "name": "DLS particle-size fraction",
+        "definition": "Particle-size distribution fraction or population measured by dynamic light scattering.",
+        "aliases": [],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "scientific_property_fa6c15021747c1c2",
+        "name": "Preparation route",
+        "definition": "Procedure or sequence of steps used to prepare a material or sample.",
+        "aliases": [
+          "preparation route"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "scientific_property_5a30b54d86d66f07",
+        "name": "Flammability",
+        "definition": "Tendency of a material to ignite or sustain burning under specified test conditions.",
+        "aliases": [
+          "flammability"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "scientific_property_62f70d1fa05c2694",
+        "name": "Bending state",
+        "definition": "State or condition of a sample while subjected to bending deformation, as shown or described.",
+        "aliases": [
+          "bending state"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      },
+      {
+        "id": "scientific_property_4ca0b86ae0cf178d",
+        "name": "Rate sequence",
+        "definition": "Ordered sequence of applied current rates or C-rates used in electrochemical rate-performance testing.",
+        "aliases": [
+          "rate sequence"
+        ],
+        "status": "automated_candidate",
+        "first_seen_paper": "polymer_fluorinated_122"
+      }
+    ]
+  }
+}
