@@ -1,0 +1,35 @@
+﻿# Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*password*
+*密码*
+secrets/
+credentials/
+
+# Python environments and caches
+.venv/
+.venv_embed/
+venv/
+__pycache__/
+*.pyc
+
+# Research data and generated files
+input/
+outputs/
+models/
+logs/
+cache/
+*.pdf
+*.jsonl
+*.zip
+*.tar
+*.dump
+*.safetensors
+*.bin
+
+# Editors
+.vscode/
+.idea/

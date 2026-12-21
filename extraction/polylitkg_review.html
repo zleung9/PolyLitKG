@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolyLitKG · 论文知识抽取人工校验台</title>
+<style>
+:root{
+  --paper:#f6f8fa;--white:#fff;--ink:#18314b;--muted:#65788b;--line:#dbe4ec;
+  --accent:#196c7a;--accent-soft:#e5f4f5;--orange:#9f501a;--red:#a92f3d;
+  --shadow:0 5px 24px rgba(17,38,58,.055);--radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button,select{cursor:pointer}
+button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:7px 12px}
+button:hover{border-color:#9cbac4;background:#f5fbfb}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #247e91;outline-offset:2px}
+button.primary{background:#146f80;color:#fff;border-color:#146f80}
+button.primary:hover{background:#0e5767}
+button.ghost{background:transparent}
+button.small{font-size:12px;padding:5px 8px}
+.hidden{display:none!important}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.header-main{display:flex;align-items:center;gap:16px;padding:11px 20px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-icon{height:38px;width:38px;border-radius:11px;background:#146e7c;color:white;display:grid;place-items:center;font-size:22px;font-weight:800}
+.brand-name{font-size:18px;font-weight:800;line-height:1.1;letter-spacing:-.3px}
+.brand-sub{color:var(--muted);font-size:11px;margin-top:4px;letter-spacing:.5px}
+.project-select{display:flex;align-items:center;gap:8px;flex:1;min-width:255px;max-width:630px}
+.project-select span{color:var(--muted);white-space:nowrap;font-size:12px}
+.project-select select{border:1px solid var(--line);padding:9px 12px;border-radius:9px;background:#fcfdfd;min-width:0;flex:1}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mode-pill{font-size:11px;border-radius:20px;background:#ebf2f5;color:#536675;padding:5px 9px;white-space:nowrap}
+.mode-pill.mock{background:#fff3df;color:#915a19}
+.progress-pill{font-size:11px;background:#e9f7f2;color:#1b7863;border-radius:20px;padding:5px 10px}
+.paper-meta{background:white;padding:0 20px 10px 68px;color:var(--muted);font-size:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.paper-meta strong{color:var(--ink);font-size:13px;font-weight:600}
+.warningline{display:none;padding:8px 20px;border-bottom:1px solid #f2dcba;color:#855b20;background:#fff9eb;font-size:12px}
+.warningline:not(:empty){display:block}
+.reportbar{background:#fff;border-bottom:1px solid var(--line);padding:9px 18px}
+.report-inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.report-stat{font-size:12px;color:var(--muted);white-space:nowrap}
+.report-stat b{color:var(--ink);font-size:15px;padding-right:3px}
+.report-stat.status{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.report-conflict{display:flex;align-items:center;gap:7px;flex:1;flex-wrap:wrap;min-width:180px}
+.report-conflict button{font-size:12px;padding:5px 9px;max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff5ed;color:#8e4d27;border-color:#efd7c6}
+.report-conflict button.high{background:#fff0f1;color:#9d2837;border-color:#f2c4cb}
+.report-drawer{display:none;background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;max-height:40vh;overflow:auto}
+.report-drawer.open{display:block}
+.report-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.report-head h2{font-size:17px;margin:0}
+.report-desc{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.report-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.report-summary .item{background:#f2f6f8;border:1px solid #e5edf0;border-radius:9px;padding:9px 12px;min-width:120px}
+.report-summary .item b{display:block;font-size:19px}
+.report-summary .item span{font-size:11px;color:var(--muted)}
+.issues{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:9px}
+.report-extra{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
+.report-extra summary{cursor:pointer;font-weight:700;font-size:12px;color:#24576a;padding:7px 0}
+.report-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.report-extra h3{font-size:12px;color:#536a7a;margin:8px 0 4px}
+.report-extra ul{list-style:none;padding:0;margin:0}
+.report-extra li{border-bottom:1px dotted #dfe7ed;font-size:11px;padding:5px 0;color:#4d6374}
+.report-extra li b{color:#17394c}
+.report-extra pre{background:#f4f8fa;max-height:310px;overflow:auto;font:11px/1.5 Consolas,monospace;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.issue-card{text-align:left;display:block;width:100%;border:1px solid #e2e8ed;border-left:4px solid #8e9dad;border-radius:9px;padding:10px 12px;background:#fff;min-height:90px}
+.issue-card.high{border-left-color:#d34a54}
+.issue-card.medium{border-left-color:#e3a044}
+.issue-card.low{border-left-color:#8aa7ad}
+.issue-card:hover{background:#f9fcfc}
+.issue-top{display:flex;align-items:center;gap:7px;margin-bottom:4px;color:#4d6375;font-size:11px}
+.issue-top .sev{font-weight:800}
+.issue-card.high .sev{color:#be3b48}
+.issue-card.medium .sev{color:#ac6919}
+.issue-description{font-size:12px;color:#243d55;line-height:1.6}
+.issue-locator{font-size:11px;color:#6b8294;margin-top:5px}
+.workbench{display:grid;grid-template-columns:minmax(480px,55%) minmax(375px,45%);height:calc(100vh - 190px);min-height:520px}
+.panel{display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff}
+.graph-panel{border-right:1px solid var(--line)}
+.panel-toolbar{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:53px}
+.panel-toolbar .label{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.panel-toolbar select,.panel-toolbar input{border:1px solid var(--line);border-radius:8px;background:#fff;padding:7px 8px;min-width:0}
+.panel-toolbar input[type=search]{width:145px}
+.toolbar-separator{height:21px;width:1px;background:var(--line);margin:0 2px}
+.graph-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #e5edf1;background:#fbfcfd}
+.legend-item{font-size:10px;color:#5b6d7c;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.legend-dot{width:9px;height:9px;border-radius:3px}
+#graphViewport{overflow:auto;flex:1;background-color:#f9fbfc;background-image:radial-gradient(#dfe8ed .8px,transparent .8px);background-size:19px 19px;position:relative;cursor:grab}
+#graphViewport.dragging{cursor:grabbing}
+#graphSvg{display:block;min-height:100px;user-select:none}
+.graph-footnote{border-top:1px solid var(--line);background:#fff;padding:7px 12px;color:var(--muted);font-size:11px}
+.node-group{cursor:pointer;outline:none}
+.node-group rect.body{stroke-width:1.2}
+.node-group:hover rect.body{stroke-width:2.4}
+.node-group.selected rect.body{stroke-width:3.2;stroke:#154c6a}
+.node-group.dimmed{opacity:.34}
+.node-group.search-hit rect.body{stroke:#e28a2b;stroke-width:2.8}
+.edge-path{fill:none;stroke:#718da2;stroke-width:1.4;opacity:.25;cursor:pointer}
+.edge-path:hover,.edge-path.active{opacity:.95;stroke:#206c85;stroke-width:2.5}
+.edge-path.dimmed{opacity:.07}
+.layer-label{font-size:14px;font-weight:800;fill:#5c7283}
+.layer-count{font-size:11px;fill:#9aaab5}
+.g-node-title{font-size:12px;font-weight:800;fill:#21364b}
+.g-node-meta{font-size:10px;fill:#496375}
+.g-node-value{font-size:10px;fill:#4d6677}
+.empty-graph{padding:30px;color:var(--muted);font-size:13px}
+.right-head{border-bottom:1px solid var(--line);padding:12px 14px 10px;min-height:88px;max-height:270px;overflow:auto;background:#fff}
+.details-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.details-title strong{font-size:15px}
+.details-body{font-size:12px;color:#486075;overflow-wrap:anywhere;margin-top:6px}
+.details-key{color:#768ba0}
+.evidence-jumps{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.evidence-jumps button{font-size:11px;padding:4px 7px;background:#eef6f9}
+.evidence-jumps button:first-child{border-color:#5d9ba9}
+.annotation-box{border-top:1px dashed #e2eaf0;margin-top:9px;padding-top:8px}
+.annotation-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.annotation-row label{font-size:11px;color:#667c90}
+.annotation-row select{font-size:12px;padding:5px;border:1px solid var(--line);border-radius:6px;background:white}
+.annotation-note{display:none;width:100%;font-size:12px;margin-top:6px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:52px}
+.annotation-box.expanded .annotation-note{display:block}
+.source-toolbar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.source-toolbar .label{font-weight:700;font-size:12px;white-space:nowrap}
+.source-toolbar input{min-width:50px;flex:1;border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.source-status{font-size:11px;color:var(--muted);padding:5px 12px;border-bottom:1px solid #e8edf0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sourceScroller{flex:1;overflow:auto;background:#fff;scroll-behavior:smooth;min-height:100px}
+.mdline{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;border-left:4px solid transparent;line-height:1.7}
+.mdline:hover{background:#f4f9fb}
+.lineno{font:11px/1.7 Consolas,"SFMono-Regular",monospace;color:#9baab6;text-align:right;padding-right:12px;position:sticky;left:0;background:inherit;user-select:none}
+.src-text{font:12px/1.75 "Microsoft YaHei","PingFang SC",sans-serif;color:#2e4356;padding:1px 12px 1px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mdline.is-heading .src-text{font-weight:800;color:#17374c;font-size:14px;padding-top:8px}
+.mdline.is-heading{margin-top:8px}
+.mdline.is-image .src-text{color:#597a8a;font-style:italic}
+.mdline.is-code .src-text{font-family:Consolas,monospace;color:#516477}
+.mdline.is-hl{background:#fff6d8;border-left-color:#e6a234}
+.mdline.is-hl .src-text{color:#3a3a22}
+.mdline.is-current{background:#ffedb3;border-left-color:#c66e1e}
+.mdline.is-search{background:#eef8fa}
+.mdline mark{background:#ffcd70;border-radius:2px;padding:0 1px}
+.source-scroller-empty{padding:24px;color:#6d8091;font-size:13px}
+.source-footer{padding:7px 12px;border-top:1px solid var(--line);color:#687d90;font-size:11px;display:flex;gap:8px;justify-content:space-between}
+.upload-drawer{display:none;position:relative;background:#eff7f9;border-bottom:1px solid #cae1e7;padding:12px 18px}
+.upload-drawer.open{display:block}
+.upload-fields{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.upload-fields label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#577283}
+.upload-fields input[type=file]{font-size:11px;max-width:220px}
+.upload-note{font-size:12px;color:#597387;margin:0 0 8px}
+.error{background:#fff0ef;color:#a53636;padding:9px 14px}
+.toast{position:fixed;right:18px;bottom:22px;border-radius:10px;background:#143b4e;color:#fff;padding:10px 16px;box-shadow:0 8px 26px #0002;z-index:9;font-size:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;max-width:430px}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){
+  .workbench{grid-template-columns:1fr;grid-template-rows:minmax(400px,54vh) minmax(400px,55vh);height:auto}
+  .graph-panel{border-right:none;border-bottom:1px solid var(--line)}
+  #sourceScroller{min-height:340px}
+  .paper-meta{padding-left:18px}
+}
+@media(max-width:600px){
+  .header-main{padding:10px}.paper-meta{padding:0 10px 8px}
+  .workbench{grid-template-rows:500px 560px}
+  .project-select{min-width:100%}
+  .header-actions{margin-left:0}
+  .reportbar{padding:8px}
+  .report-drawer{max-height:60vh}
+}
+
+/* v2: organic editable tree and evidence sentence-only marks */
+.graph-panel{background:#fcfefe}
+#graphViewport{background-color:#f8fbfc;background-image:radial-gradient(#e5edef 1px,transparent 1px);background-size:23px 23px;touch-action:pan-x pan-y}
+#graphSvg{overflow:visible}
+.node-group{touch-action:none;cursor:grab}
+.node-group.dragging{cursor:grabbing}
+.node-group:focus-visible rect.body{stroke:#0b6b78;stroke-width:3px}
+.node-group rect.body{filter:drop-shadow(0px 3px 7px rgba(33,63,85,.08))}
+.node-group .tree-toggle{cursor:pointer;stroke:#ffffff;stroke-width:1.5;pointer-events:all}
+.node-group .tree-toggle-text{pointer-events:none;fill:white;font-size:12px;font-weight:800}
+.node-group .tree-branch-count{fill:#617d8d;font-size:10px}
+.edge-path.tree-backbone{stroke:#567f94;stroke-width:1.8;opacity:.61}
+.edge-path.tree-backbone:hover,.edge-path.tree-backbone.active{stroke:#156e7d;stroke-width:3.2;opacity:1}
+.edge-path.tree-secondary{stroke:#8da0ad;stroke-dasharray:5 7;opacity:.17;stroke-width:1.4}
+.edge-path.tree-secondary:hover,.edge-path.tree-secondary.active{stroke:#a35f28;opacity:.95;stroke-width:2.8}
+.tree-level-guide{fill:#78919b;font-size:13px;font-weight:700;opacity:.8}
+.tree-level-guide-line{stroke:#dce6e9;stroke-width:1;stroke-dasharray:4 9}
+#graphFootnote{line-height:1.6}
+#sourceScroller{background:#fcfdfd}
+.mdline.is-hl,.mdline.is-current{background:transparent;border-left-color:#a0bfce}
+.mdline.has-evidence{border-left:3px solid #c89d53}
+.mdline .evidence-mark{background:#fff1ae;border-radius:3px;box-shadow:0 0 0 2px #fff1ae;color:#5d371b}
+.mdline .evidence-mark.evidence-current{background:#ffd078;box-shadow:0 0 0 3px #ffd078}
+.mdline .evidence-mark.term-mark{background:#ffd38d;box-shadow:0 0 0 2px #ffd38d;font-weight:750}
+.source-excerpt-view{padding:12px 14px 24px;max-width:940px;margin:auto}
+.source-excerpt-intro{font-size:12px;color:#5f7a86;margin-bottom:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.excerpt-card{border:1px solid #dce6e9;border-left:4px solid #d3a052;background:#fffdf5;border-radius:12px;padding:12px 14px;margin:9px 0;box-shadow:0 3px 12px rgba(37,58,74,.05);scroll-margin:18px;cursor:pointer}
+.excerpt-card.current{border-color:#ce9b42;border-left-color:#ab5e1e;background:#fff5dd}
+.excerpt-head{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.excerpt-source{font-size:11px;font-weight:800;color:#6f5331}
+.excerpt-quality{font-size:10px;color:#698492;background:#edf4f6;border-radius:10px;padding:2px 7px}
+.excerpt-text{color:#293d4c;font-size:13px;line-height:1.95;overflow-wrap:anywhere;white-space:pre-wrap}
+.excerpt-text em{font-style:normal;background:#fbd084;border-radius:3px;padding:1px 1px}
+.excerpt-actions{display:flex;gap:7px;align-items:center;margin-top:10px}
+.excerpt-actions button{font-size:11px;background:#fff;padding:4px 8px}
+.excerpt-warning{background:#f8f2e8;color:#8e673a;padding:9px 12px;border-radius:8px;font-size:11px;margin-top:12px}
+#sourceModeInfo{color:#6f8797;font-size:11px}
+@media(max-width:1440px){.panel-toolbar{gap:5px}.panel-toolbar .label{font-size:11px}.panel-toolbar button{font-size:11px}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-main">
+    <div class="brand">
+      <div class="brand-icon">P</div>
+      <div><div class="brand-name">PolyLitKG <span style="font-weight:400;color:#7794a1">/ REVIEW</span></div><div class="brand-sub">论文知识抽取 · 可追溯人工校验</div></div>
+    </div>
+    <div class="project-select"><span>当前文献</span><select id="paperSelect" aria-label="选择文献"><option value="">正在读取...</option></select></div>
+    <div class="header-actions">
+      <span class="mode-pill" id="modePill">本地离线</span>
+      <span class="progress-pill" id="progressPill">待标注</span>
+      <button class="small" id="refreshBtn" title="重新扫描项目根目录">↻ 刷新</button>
+      <button class="small" id="importBtn">+ 手动载入</button>
+      <button class="small" id="exportBtn" title="导出当前文献人工标注 JSON">导出校验记录</button>
+      <button class="small" id="csvBtn" title="导出当前文献人工标注 CSV">CSV</button>
+    </div>
+  </div>
+  <div class="paper-meta" id="paperMeta"><strong>选择一篇文献开始</strong></div>
+</header>
+<div class="upload-drawer" id="uploadDrawer">
+  <p class="upload-note">无服务器时也可直接双击本 HTML：选择同一篇论文的档案、原文和可选索引。手动载入的数据只在浏览器中处理；标注保存在本浏览器并可导出。</p>
+  <div class="upload-fields">
+    <label>必选 · paper_kg.json<input id="fileGraph" type="file" accept=".json"></label>
+    <label>可选 · paper_kg_review.json<input id="fileReview" type="file" accept=".json"></label>
+    <label>必选 · 论文 .md<input id="fileMarkdown" type="file" accept=".md,.txt"></label>
+    <label>可选 · paragraphs.jsonl<input id="fileParagraphs" type="file" accept=".jsonl,.txt"></label>
+    <button id="loadFilesBtn" class="primary">载入这篇论文</button>
+    <button id="closeFilesBtn">收起</button>
+  </div>
+</div>
+<div class="warningline" id="warningLine"></div>
+<section class="reportbar" aria-label="质量报告概览">
+  <div class="report-inline">
+    <span class="report-stat"><b id="statNodes">—</b>知识节点</span>
+    <span class="report-stat"><b id="statEdges">—</b>业务关系</span>
+    <span class="report-stat"><b id="statEvidence">—</b>证据节点（已隐藏）</span>
+    <span class="report-stat status" id="statStatus">尚未加载质量报告</span>
+    <div class="report-conflict" id="majorConflicts"></div>
+    <button class="primary small" id="reportToggleBtn">☷ 整体报告 / 矛盾清单</button>
+  </div>
+</section>
+<section class="report-drawer" id="reportDrawer">
+  <div class="report-head"><h2>单篇抽取质量报告与待核验矛盾</h2><button class="small" id="closeReportBtn">收起报告</button></div>
+  <div class="report-desc" id="reportDescription">报告中的内容来自 paper_kg_review.json；点击任一问题可同时定位图谱实体与原文证据。</div>
+  <div class="report-summary" id="reportSummary"></div>
+  <div class="issues" id="issuesList"></div>
+  <div class="report-extra">
+    <details>
+      <summary>展开查看：验证摘要与完整分类统计</summary>
+      <div class="report-extra-grid">
+        <div><h3>验证摘要</h3><ul id="reportCoverage"></ul></div>
+        <div><h3>报告来源</h3><ul id="reportChecks"></ul></div>
+        <div><h3>节点、关系、性能类别统计（D）</h3><ul id="reportStats"></ul></div>
+      </div>
+    </details>
+    <details><summary>展开查看：paper_kg_review.json 原始报告（只读）</summary>
+      <pre id="reportRawJson"></pre>
+    </details>
+  </div>
+</section>
+<main class="workbench">
+  <section class="panel graph-panel" aria-label="知识图谱">
+    <div class="panel-toolbar">
+      <span class="label">原料 → 合成 → 样品 → 表征 · 树状图</span>
+      <select id="sampleSelect" aria-label="样品聚焦" title="按样品聚焦或全图"><option value="all">全部样品</option></select>
+      <select id="layerJump" aria-label="跳转图谱层级" title="跳至原料、制备、样品、表征、结果或机理">
+        <option value="">跳转层级</option>
+        <option value="0">原料</option>
+        <option value="1">制备</option>
+        <option value="2">样品</option>
+        <option value="3">表征</option>
+        <option value="4">结果</option>
+        <option value="5">机理</option>
+      </select>
+      <input type="search" id="nodeSearch" placeholder="查找节点 / 数值">
+      <span class="toolbar-separator"></span>
+      <button class="small" id="collapseTreeBtn" title="隐藏表征事件下的结果分支">智能折叠</button>
+      <button class="small" id="expandTreeBtn" title="展开所有树分支">展开全部</button>
+      <button class="small" id="secondaryBtn" title="切换非树干的跨支业务关系">跨支关系：隐藏</button>
+      <button class="small" id="resetTreeBtn" title="清除本篇当前视图的节点拖拽位置">恢复布局</button>
+      <button class="small" id="zoomOutBtn">−</button>
+      <button class="small" id="fitBtn">适合宽度</button>
+      <button class="small" id="zoomInBtn">+</button>
+    </div>
+    <div class="graph-legend" id="graphLegend"></div>
+    <div id="graphViewport" title="树状组织 · 拖动节点可单独移动 · 点击小圆点折叠 · 拖动空白处平移">
+      <svg xmlns="http://www.w3.org/2000/svg" id="graphSvg" role="img" aria-label="材料制备表征证据知识网络"></svg>
+    </div>
+    <div class="graph-footnote" id="graphFootnote">树干关系默认显示；点击节点可折叠子树，拖动节点可以调整位置。跨支关系可手动显示。</div>
+  </section>
+  <section class="panel" aria-label="Markdown 原文和人工审核">
+    <div class="right-head" id="selectionArea">
+      <div class="details-title"><strong>选择左侧知识节点、关系或顶部矛盾</strong></div>
+      <div class="details-body">这里将显示对象属性、引用证据和人工核验操作；原文将自动滚动并高亮。</div>
+    </div>
+    <div class="source-toolbar">
+      <span class="label">原文 Markdown</span>
+      <button class="small primary" id="showEvidenceBtn" title="仅显示这次点击所涉及的原文句子">证据句</button>
+      <button class="small" id="showFullBtn" title="返回完整原文，精确句子在原文中着色">全文 MD</button>
+      <button class="small" id="sentenceTermBtn" title="在全文中切换整句或数值关键词的高亮">整句高亮</button>
+      <input id="sourceSearch" type="search" placeholder="在原文中检索关键词">
+      <button class="small" id="toggleMarkdownBtn" title="切换轻量阅读样式 / 原始 MD">原始 MD</button>
+      <button class="small" id="clearHighlightBtn">清除高亮</button>
+    </div>
+    <div class="source-status" id="sourceStatus">尚未加载 Markdown</div>
+    <div id="sourceScroller" aria-label="带行号的 Markdown 原文"><div class="source-scroller-empty">请选择文献或手动载入 Markdown。</div></div>
+    <div class="source-footer"><span id="sourceFootLeft">Markdown 行号以源文件为准</span><span>点击证据可跳转 · ESC 清除选择</span></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
+const NODES = {
+  "材料概念":{color:"#dcecfb",stroke:"#79a7d2",name:"材料"},
+  "化学物质":{color:"#fff0dc",stroke:"#d7a45c",name:"化学物质"},
+  "混合物":{color:"#e9e6fa",stroke:"#a29bd8",name:"混合物"},
+  "制备事件":{color:"#fde2d4",stroke:"#d89475",name:"制备"},
+  "实验样品":{color:"#d5f2e9",stroke:"#60b49c",name:"样品"},
+  "表征事件":{color:"#e2e8fc",stroke:"#8092d4",name:"表征事件"},
+  "表征结果":{color:"#f3e2fb",stroke:"#b48bd0",name:"表征结果"},
+  "性能结果":{color:"#f3e2fb",stroke:"#b48bd0",name:"性能结果"},
+  "应用场景":{color:"#ffe4ea",stroke:"#d88b9f",name:"应用"},
+  "材料应用机理":{color:"#edf3dc",stroke:"#9bad65",name:"应用机理"},
+  "化学反应机理":{color:"#e5f4d9",stroke:"#87b46e",name:"反应机理"}
+};
+const ISSUE_TITLES = {
+  "conflicting_ionic_conductivity":"离子电导率：不同章节数值不一致",
+  "conflicting_transference_number":"锂离子迁移数：结果与结论冲突",
+  "uptake_measurement_medium":"吸液率：测试介质与结果描述需核对",
+  "recipe_ratio_scope":"配方质量比：基准与最终含量需区分",
+  "rate_steps_missing_in_text":"倍率测试：C 倍率档位需核对图表",
+  "figure_values_not_interpreted":"图中定量数据尚未提取",
+  "LATP_formula_source_inconsistency":"LATP 化学式跨章节表述差异",
+  "administrative_text_misclassified_by_existing_planner":"行政声明误归入实验正文",
+  "document_not_fully_scientifically_audited":"科学事实和图表尚未全面核验"
+};
+function issueCaption(issue){
+  return ISSUE_TITLES[issue.issue_type]||issue.summary||
+    issue.description||issue.issue_type||"待核验问题";
+}
+const STAGES = [
+  {label:"01   原料 / 组分", type:"materials"},
+  {label:"02   制备 / 合成", type:"prepare"},
+  {label:"03   实验样品", type:"sample"},
+  {label:"04   表征 / 电池测试", type:"test"},
+  {label:"05   性能 / 表征结果", type:"result"},
+  {label:"06   机理解释", type:"mechanism"}
+];
+let state = {
+  server:false, catalog:[], manualPapers:new Map(), payload:null, graph:null,
+  review:null, nodeMap:new Map(), edgeList:[], evidenceMap:new Map(),
+  evidenceFor:new Map(), paragraphMap:new Map(), sample:"all", selected:null,
+  visibleIds:new Set(), allVisibleEdges:[], layout:null, zoom:1, raw:false,
+  highlighting:[], activeLocator:0, annotations:{items:{}}, paperKey:null,
+  sourceLines:[], noteExpanded:false
+};
+const esc = t => String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const trim = (t,n=150) => { t=String(t??""); return t.length>n?t.slice(0,n-1)+"…":t; };
+function pretty(v){if(v==null)return "—";if(typeof v==="object")return JSON.stringify(v,null,0);return String(v)}
+function toast(message,error=false){
+  let el=$("toast");el.textContent=message;el.style.background=error?"#8c3642":"#143b4e";
+  el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),2900);
+}
+async function apiGet(url){
+  const resp=await fetch(url,{cache:"no-store"});
+  const data=await resp.json();
+  if(!resp.ok)throw Error(data.error||resp.statusText);
+  return data;
+}
+function parseJsonl(text){
+  return String(text||"").split(/\r?\n/).filter(t=>t.trim()).map(line=>JSON.parse(line));
+}
+async function initialize(){
+  for(const [type,data] of Object.entries(NODES)){
+    let item=document.createElement("span");item.className="legend-item";
+    let dot=document.createElement("span");dot.className="legend-dot";dot.style.background=data.stroke;
+    item.append(dot,document.createTextNode(data.name));$("graphLegend").append(item);
+  }
+  bindControls();
+  bindV2Controls();
+  try{
+    const res=await apiGet("/api/papers");
+    state.server=true;state.catalog=res.papers||[];
+    populatePaperSelect();
+    if(state.catalog.length){
+      const first=state.catalog.find(p=>p.mode==="正式候选")||state.catalog[0];
+      $("paperSelect").value=first.key;
+      await openPaper(first.key);
+    }else{
+      $("paperSelect").innerHTML='<option value="">暂无归档文件，手动载入</option>';
+      $("uploadDrawer").classList.add("open");
+      toast("未发现 paper_kg.json，可先手动载入 267 模拟档案");
+    }
+  }catch(err){
+    state.server=false;
+    $("paperSelect").innerHTML='<option value="">本地 HTML 模式 · 请手动载入</option>';
+    $("uploadDrawer").classList.add("open");
+    $("warningLine").textContent="当前以独立 HTML 文件打开。请选择档案 JSON、原文 MD（可选质量报告/段落索引）；如需自动发现多篇论文，请启动 Python 本地服务。";
+  }
+}
+function bindControls(){
+  $("paperSelect").addEventListener("change",e=>openPaper(e.target.value));
+  $("refreshBtn").addEventListener("click",async()=>{
+    if(state.server){
+      try{const response=await apiGet("/api/papers");state.catalog=response.papers||[];
+        const old=state.paperKey;populatePaperSelect();
+        if(state.catalog.find(p=>p.key===old)){$("paperSelect").value=old;await openPaper(old);}
+        else if(state.catalog[0]){$("paperSelect").value=state.catalog[0].key;await openPaper(state.catalog[0].key);}
+        toast("已重新扫描项目文献");}catch(e){toast(e.message,true)}
+    }else toast("独立 HTML 模式请手动导入文件");
+  });
+  $("importBtn").onclick=()=>$("uploadDrawer").classList.toggle("open");
+  $("closeFilesBtn").onclick=()=>$("uploadDrawer").classList.remove("open");
+  $("loadFilesBtn").onclick=loadManualPaper;
+  $("reportToggleBtn").onclick=()=>$("reportDrawer").classList.toggle("open");
+  $("closeReportBtn").onclick=()=>$("reportDrawer").classList.remove("open");
+  $("sampleSelect").onchange=e=>{state.sample=e.target.value;renderGraph(true)};
+  $("layerJump").onchange=e=>{
+    const layer=state.layout?.layers?.find(l=>l.index===Number(e.target.value));
+    if(layer)$("graphViewport").scrollTo({
+      top:Math.max(0,layer.y*state.zoom-8),behavior:"smooth"
+    });
+    e.target.value="";
+  };
+  $("nodeSearch").addEventListener("input",()=>{paintGraphSelection()});
+  $("nodeSearch").addEventListener("keydown",e=>{
+    if(e.key==="Enter")selectFirstSearchHit();
+  });
+  $("zoomInBtn").onclick=()=>setZoom(state.zoom*1.20);
+  $("zoomOutBtn").onclick=()=>setZoom(state.zoom/1.20);
+  $("fitBtn").onclick=fitWidth;
+  $("sourceSearch").addEventListener("input",()=>{if($("sourceSearch").value.trim())state.sourceView="full";renderSource();updateSourceButtons()});
+  $("sourceSearch").addEventListener("keydown",e=>{
+    if(e.key==="Enter"){const hit=$("sourceScroller").querySelector(".is-search");if(hit)hit.scrollIntoView({block:"center",behavior:"smooth"})}
+  });
+  $("toggleMarkdownBtn").onclick=()=>{state.raw=!state.raw;$("toggleMarkdownBtn").textContent=state.raw?"阅读样式":"原始 MD";renderSource()};
+  $("clearHighlightBtn").onclick=()=>{state.highlighting=[];state.preciseMatches=[];state.selected=null;state.sourceView="full";renderSource();renderSelection();paintGraphSelection()};
+  $("exportBtn").onclick=()=>exportAnnotations(false);
+  $("csvBtn").onclick=()=>exportAnnotations(true);
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){state.selected=null;state.highlighting=[];state.preciseMatches=[];state.sourceView="full";renderSource();renderSelection();paintGraphSelection()}
+  });
+  const view=$("graphViewport");
+  let drag=null;
+  view.addEventListener("pointerdown",e=>{
+    if(e.target.closest(".node-group")||e.target.closest(".edge-path")||e.button!==0)return;
+    drag={x:e.clientX,y:e.clientY,left:view.scrollLeft,top:view.scrollTop};
+    view.classList.add("dragging");try{view.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  view.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    view.scrollLeft=drag.left+drag.x-e.clientX;
+    view.scrollTop=drag.top+drag.y-e.clientY;
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(x=>view.addEventListener(x,()=>{
+    drag=null;view.classList.remove("dragging");
+  }));
+}
+function populatePaperSelect(){
+  const sel=$("paperSelect");sel.replaceChildren();
+  const all=[...state.catalog,
+    ...Array.from(state.manualPapers.entries()).map(([key,p])=>({key,paper_id:p.paper.paper_id,title:p.paper.title,mode:"手动载入"}))];
+  if(!all.length){sel.add(new Option("未发现档案",""));return}
+  for(const p of all){
+    const label=`${p.paper_id} · ${p.mode} · ${trim(p.title,59)}`;
+    sel.add(new Option(label,p.key));
+  }
+}
+async function loadManualPaper(){
+  const fg=$("fileGraph").files[0],fm=$("fileMarkdown").files[0];
+  if(!fg||!fm){toast("请选择 paper_kg.json 和原文 Markdown",true);return}
+  try{
+    const graph=JSON.parse(await fg.text());
+    if(!graph.document||!Array.isArray(graph.nodes)||!Array.isArray(graph.edges)){
+      throw Error("不是支持的 paper_kg.json 结构");
+    }
+    const fr=$("fileReview").files[0],fp=$("fileParagraphs").files[0];
+    const review=fr?JSON.parse(await fr.text()):{};
+    const paragraphs=fp?parseJsonl(await fp.text()):[];
+    const paperid=graph.document.paper_id||fg.name;
+    const key="manual_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);
+    const storageId=paperid+"__"+fg.name+"__"+fg.size+"__"+fm.name;
+    const payload={paper:{key,paper_id:paperid,storage_key:storageId,title:graph.document.title||paperid,
+                         mode:review.simulation?"模拟/示例":"手动载入",
+                         graph_path:fg.name,markdown_path:fm.name,source_sha_match:null},
+                   graph,review,markdown:await fm.text(),paragraphs,
+                   annotations:{paper_id:paperid,items:{}},warnings:[]};
+    payload.annotations=readManualAnnotations(key,payload);
+    state.manualPapers.set(key,payload);
+    populatePaperSelect();$("paperSelect").value=key;
+    $("uploadDrawer").classList.remove("open");
+    await openPaper(key);toast("手动载入成功，支持节点与原文跳转");
+  }catch(err){toast("文件读取失败："+err.message,true)}
+}
+function readManualAnnotations(key,payload){
+  try{let x=JSON.parse(localStorage.getItem("polylitkg_annotations_"+(payload.paper.storage_key||key)));
+      return x&&typeof x.items==="object"?x:{items:{}};}catch(_){return {items:{}}}
+}
+async function openPaper(key){
+  if(!key)return;
+  try{
+    const payload=state.manualPapers.get(key)||
+      await apiGet("/api/paper?key="+encodeURIComponent(key));
+    state.paperKey=key;state.payload=payload;state.graph=payload.graph;
+    state.review=payload.review||{};state.annotations=payload.annotations||{items:{}};
+    state.paragraphMap=new Map((payload.paragraphs||[]).filter(p=>p.paragraph_id).map(p=>[p.paragraph_id,p]));
+    state.nodeMap=new Map((state.graph.nodes||[]).map(n=>[String(n.index),n]));
+    state.evidenceMap=new Map((state.graph.nodes||[]).filter(n=>isEvidence(n)).map(n=>[String(n.index),n]));
+    state.edgeList=(state.graph.edges||[]).map((e,i)=>({...e,__edgeKey:"e"+String(i+1).padStart(4,"0")}));
+    state.evidenceFor=buildEvidenceIndex();
+    state.sourceLines=String(payload.markdown||"").split(/\r?\n/);
+    state.selected=null;state.highlighting=[];state.raw=false;state.noteExpanded=false;
+    state.preciseMatches=[];state.sourceView="full";state.highlightMode="sentence";
+    state.treeContextKey="";state.treeCollapsed=new Set();state.treeSecondary=false;
+    state.treeDragOverrides=new Map();state.treeDragSkipClick=false;
+    $("nodeSearch").value="";$("sourceSearch").value="";
+    $("toggleMarkdownBtn").textContent="原始 MD";
+    const samples=(state.graph.nodes||[]).filter(n=>n.type==="实验样品");
+    $("sampleSelect").replaceChildren(new Option("全部样品 / 全图","all"));
+    for(const s of samples)$("sampleSelect").add(new Option(s.name||s.index,s.index));
+    const favorite=samples.find(s=>/\bGPE[-—_ ]?10\b/i.test(s.name||""));
+    state.sample=(favorite||samples[0]||{}).index||"all";
+    $("sampleSelect").value=state.sample;
+    $("modePill").textContent=payload.paper.mode||"归档";
+    $("modePill").classList.toggle("mock",/(模拟|示例)/.test(payload.paper.mode||""));
+    $("paperMeta").replaceChildren();
+    const title=document.createElement("strong");
+    title.textContent=payload.paper.title||payload.paper.paper_id;
+    $("paperMeta").append(title);
+    const sub=document.createElement("span");
+    sub.textContent=`ID：${payload.paper.paper_id} · ${payload.paper.graph_path||"手动载入"} · MD：${payload.paper.markdown_path||"未找到"}`;
+    $("paperMeta").append(sub);
+    $("warningLine").textContent=(payload.warnings||[]).join(" · ");
+    renderReport();renderSource();renderSelection();renderGraph(true);renderProgress();
+    toast("已加载："+payload.paper.paper_id+"（一次仅展示一篇）");
+  }catch(err){toast("无法载入文献："+err.message,true)}
+}
+function isEvidence(node){return node?.type==="原文证据"||node?.type==="Evidence"||String(node?.index||"").startsWith("50_")}
+function isBusinessEdge(e){
+  return !isEvidence(state.nodeMap.get(String(e.from_index)))&&!isEvidence(state.nodeMap.get(String(e.to_index)))
+    &&e.type!=="支持";
+}
+function buildEvidenceIndex(){
+  const result=new Map();
+  function add(nodeid,ref,direct=false){
+    if(!nodeid||!state.evidenceMap.has(String(ref)))return;
+    let list=result.get(String(nodeid));if(!list){list=new Map();result.set(String(nodeid),list)}
+    list.set(String(ref),(list.get(String(ref))||false)||direct);
+  }
+  for(const edge of state.edgeList){
+    const from=String(edge.from_index),to=String(edge.to_index);
+    if(state.evidenceMap.has(from)&&!state.evidenceMap.has(to))add(to,from,true);
+    if(state.evidenceMap.has(to)&&!state.evidenceMap.has(from))add(from,to,true);
+    for(const ref of edge.evidence_refs||[]){
+      add(from,ref);add(to,ref);
+    }
+  }
+  return result;
+}
+function evidenceForNode(nodeid){
+  const refs=state.evidenceFor.get(String(nodeid))||new Map();
+  return [...refs.entries()].sort((a,b)=>Number(b[1])-Number(a[1]))
+    .map(([ref,direct])=>({ref,direct,node:state.evidenceMap.get(ref)}));
+}
+function evidenceForEdge(edge){
+  return [...new Set(edge.evidence_refs||[])].filter(ref=>state.evidenceMap.has(String(ref)))
+    .map(ref=>({ref,direct:true,node:state.evidenceMap.get(String(ref))}));
+}
+function stageOf(node){
+  const t=node.type;
+  if(["材料概念","化学物质","混合物"].includes(t))return 0;
+  if(t==="制备事件")return 1;
+  if(t==="实验样品")return 2;
+  if(["表征事件","应用场景"].includes(t))return 3;
+  if(["表征结果","性能结果"].includes(t))return 4;
+  if(["材料应用机理","化学反应机理"].includes(t))return 5;
+  return 4;
+}
+function getFocusNodes(){
+  const nodes=(state.graph?.nodes||[]).filter(n=>!isEvidence(n));
+  const idSet=new Set(nodes.map(n=>String(n.index)));
+  if(state.sample==="all"||!idSet.has(state.sample))return idSet;
+  const selected=state.sample;const included=new Set([selected]);
+  const edges=state.edgeList.filter(isBusinessEdge);
+  function includeIf(predicate){
+    let changed=false;
+    for(const e of edges){
+      if(predicate(e)){
+        if(!included.has(String(e.from_index))){included.add(String(e.from_index));changed=true}
+        if(!included.has(String(e.to_index))){included.add(String(e.to_index));changed=true}
+      }
+    }
+    return changed;
+  }
+  // Backbone: inputs -> preparation -> sample -> test -> measurement.
+  includeIf(e=>String(e.to_index)===selected&&e.type==="生成");
+  for(let i=0;i<5;i++){
+    const changed=includeIf(e=>e.type==="下一步" &&
+      included.has(String(e.to_index))&&stageOf(state.nodeMap.get(String(e.from_index)))===1);
+    if(!changed)break;
+  }
+  includeIf(e=>e.type==="投入"&&included.has(String(e.to_index)));
+  includeIf(e=>e.type==="含浸泡液"&&String(e.from_index)===selected);
+  includeIf(e=>["进行表征","已用于"].includes(e.type)&&String(e.from_index)===selected);
+  includeIf(e=>e.type==="获得结果"&&included.has(String(e.from_index)));
+  includeIf(e=>e.type==="解释"&&included.has(String(e.to_index)));
+  includeIf(e=>e.type==="涉及材料"&&included.has(String(e.from_index)));
+  includeIf(e=>e.type==="包含组分"&&included.has(String(e.from_index)));
+  return included;
+}
+
+function bindV2Controls(){
+  $("showEvidenceBtn").onclick=()=>{state.sourceView="evidence";renderSource();updateSourceButtons()};
+  $("showFullBtn").onclick=()=>{state.sourceView="full";renderSource();updateSourceButtons();jumpLocation(state.activeLocator||0)};
+  $("sentenceTermBtn").onclick=()=>{state.highlightMode=state.highlightMode==="sentence"?"term":"sentence";renderSource();updateSourceButtons()};
+  $("expandTreeBtn").onclick=()=>{state.treeCollapsed=new Set();state.treeSiblingLimit=Infinity;renderGraph(true)};
+  $("collapseTreeBtn").onclick=()=>{defaultTreeCollapse();renderGraph(true)};
+  $("secondaryBtn").onclick=()=>{state.treeSecondary=!state.treeSecondary;renderGraph(false)};
+  $("resetTreeBtn").onclick=()=>{
+    try{localStorage.removeItem(treeStorageKey())}catch(_){/* file-mode storage may be blocked */}
+    state.treeDragOverrides=new Map();renderGraph(true);toast("已恢复当前文献/样品的自动树形布局");
+  };
+}
+function updateSourceButtons(){
+  $("showEvidenceBtn").classList.toggle("primary",state.sourceView==="evidence");
+  $("showFullBtn").classList.toggle("primary",state.sourceView==="full");
+  $("sentenceTermBtn").textContent=state.highlightMode==="sentence"?"整句高亮":"关键词高亮";
+}
+function treeStorageKey(){
+  return "polylitkg_tree_layout_v2_"+(state.payload?.paper?.storage_key||state.paperKey||"file")+"_"+(state.sample||"all");
+}
+function readTreeOverrides(){
+  state.treeDragOverrides=new Map();
+  try{
+    const value=JSON.parse(localStorage.getItem(treeStorageKey())||"{}");
+    for(const [id,point] of Object.entries(value))if(Number.isFinite(point.x)&&Number.isFinite(point.y)){
+      state.treeDragOverrides.set(id,{x:point.x,y:point.y});
+    }
+  }catch(_){/* independent HTML may block persistent storage */}
+}
+function saveTreeOverrides(){
+  const obj=Object.fromEntries(state.treeDragOverrides);
+  try{localStorage.setItem(treeStorageKey(),JSON.stringify(obj))}
+  catch(_){toast("已在当前页面调整节点，但浏览器未允许持久保存布局",true)}
+}
+function treeContext(){return (state.paperKey||"")+"::"+(state.sample||"all")}
+function defaultTreeCollapse(){
+  const set=new Set();const data=state.treeData;
+  if(data){
+    for(const [id,children] of data.children){
+      if(children.length && stageOf(state.nodeMap.get(id))===3){
+        const n=state.nodeMap.get(id);
+        // Keep one representative EIS/electrochemical branch expanded in sample view.
+        if(state.sample!=="all" && /EIS\s*\/\s*GPE-10|EIS\s*\/\s*GPE-0/i.test(n?.name||""))continue;
+        set.add(id);
+      }
+    }
+  }
+  state.treeCollapsed=set;
+  state.treeSiblingLimit=5;
+  state.treeExpandedParents=new Set();
+}
+function treeParentData(nodes,edges){
+  const ids=new Set(nodes.map(n=>String(n.index)));
+  const choices=new Map();
+  const push=(child,parent,e,score)=>{
+    child=String(child);parent=String(parent);
+    if(child===parent||!ids.has(child)||!ids.has(parent))return;
+    if(!choices.has(child))choices.set(child,[]);
+    choices.get(child).push({parent,e,score});
+  };
+  for(const e of edges){
+    const a=String(e.from_index),b=String(e.to_index);
+    const an=state.nodeMap.get(a),bn=state.nodeMap.get(b);
+    if(!an||!bn)continue;
+    const type=e.type;
+    if(type==="包含组分"){
+      // Sample -> material is a composition fact, not a parent-child tree direction.
+      // Only use mixture -> ingredient as the visible tree parent relationship.
+      if(stageOf(an)===0&&stageOf(bn)===0)push(b,a,e,120);
+    }
+    else if(type==="下一步")push(b,a,e,140);
+    else if(type==="生成")push(b,a,e,160);
+    else if(type==="投入")push(b,a,e,/(PVDF|聚合物)/i.test(an.name||"")?105:55);
+    else if(type==="含浸泡液")push(a,b,e,60);
+    else if(type==="进行表征" || type==="已用于")push(b,a,e,185);
+    else if(type==="获得结果")push(b,a,e,200);
+    else if(type==="解释")push(a,b,e,125);
+    else if(type==="涉及材料"){} // non-tree informational link
+    else if(stageOf(an)<stageOf(bn))push(b,a,e,22);
+  }
+  const parent=new Map(),parentEdge=new Map(),children=new Map(nodes.map(n=>[String(n.index),[]]));
+  const createsCycle=(child,id)=>{
+    let x=id,steps=0;
+    while(x&&steps++<nodes.length+1){if(x===child)return true;x=parent.get(x)}
+    return false;
+  };
+  const candidates=[...choices.entries()].sort((a,b)=>
+    Math.max(...b[1].map(x=>x.score))-Math.max(...a[1].map(x=>x.score)));
+  for(const [child,options] of candidates){
+    options.sort((a,b)=>b.score-a.score || a.parent.localeCompare(b.parent));
+    for(const o of options){
+      if(!createsCycle(child,o.parent)){
+        parent.set(child,o.parent);parentEdge.set(child,o.e);children.get(o.parent).push(child);break;
+      }
+    }
+  }
+  // Tree leaves are sorted semantically: preparation/sample pathways followed by test and measurements.
+  const comparator=(a,b)=>{
+    const na=state.nodeMap.get(a),nb=state.nodeMap.get(b);
+    return stageOf(na)-stageOf(nb)||String(na?.name||a).localeCompare(String(nb?.name||b),"zh-CN",{numeric:true});
+  };
+  for(const siblings of children.values())siblings.sort(comparator);
+  const roots=nodes.map(n=>String(n.index)).filter(id=>!parent.has(id));
+  roots.sort(comparator);
+  return {parent,children,parentEdge,roots,ids};
+}
+function visibleTreeIds(data){
+  const visible=new Set();
+  const visit=(id)=>{
+    if(visible.has(id))return;
+    visible.add(id);
+    if(state.treeCollapsed?.has(id))return;
+    let children=data.children.get(id)||[];
+    if(state.treeSiblingLimit!==Infinity&&!state.treeExpandedParents?.has(id)){
+      children=children.slice(0,state.treeSiblingLimit||5);
+    }
+    for(const c of children)visit(c);
+  };
+  for(const root of data.roots)visit(root);
+  return visible;
+}
+function layoutForest(nodes,edges,treeData,visible){
+  // A forest of semantic spanning trees: each node gets at most one parent.
+  // Non-tree edges remain optional dashed overlays to minimize crossings.
+  const W=194,H=77,GAP=28,LEFT=76,TOP=78,VERTICAL=158;
+  const childMap=treeData.children;
+  const subtreeWidth=new Map(),widthVis=(id)=>{
+    if(subtreeWidth.has(id))return subtreeWidth.get(id);
+    const kids=(childMap.get(id)||[]).filter(c=>visible.has(c));
+    const w=kids.length?Math.max(W,kids.reduce((acc,c)=>acc+widthVis(c),0)+(kids.length-1)*GAP):W;
+    subtreeWidth.set(id,w);return w;
+  };
+  const roots=treeData.roots.filter(id=>visible.has(id));
+  roots.forEach(widthVis);
+  const main=roots.filter(id=> (childMap.get(id)||[]).some(child=>visible.has(child)) || subtreeWidth.get(id)>W+20);
+  const extra=roots.filter(id=>!main.includes(id));
+  // Largest connected synthesis/test trees first; small unconnected roots sit in staggered side branches.
+  main.sort((a,b)=>subtreeWidth.get(b)-subtreeWidth.get(a));
+  const positions=new Map();let maxDepth=0;let currentX=LEFT;
+  const place=(id,start,depth)=>{
+    const w=subtreeWidth.get(id),cx=start+w/2;
+    positions.set(id,{x:cx-W/2,y:TOP+depth*VERTICAL,w:W,h:H,depth});
+    maxDepth=Math.max(maxDepth,depth);
+    let childX=start;
+    for(const c of childMap.get(id)||[]){if(!visible.has(c))continue;
+      const childDepth=Math.max(depth+1,stageOf(state.nodeMap.get(c)));
+      place(c,childX,childDepth);childX+=subtreeWidth.get(c)+GAP;
+    }
+  };
+  for(const id of main){place(id,currentX,Math.max(0,stageOf(state.nodeMap.get(id))));currentX+=subtreeWidth.get(id)+GAP*2}
+  const leftSide=currentX+GAP;
+  // Other ingredients of the active recipe stay near the main material root.
+  // They are real independent nodes, with separate input links to preparation.
+  const nearInputs=extra.filter(id=>stageOf(state.nodeMap.get(id))===0 &&
+    edges.some(e=>e.type==="投入"&&String(e.from_index)===id&&positions.has(String(e.to_index))));
+  const farExtra=extra.filter(id=>!nearInputs.includes(id));
+  const anchor=state.sample!=="all"?positions.get(state.sample):null;
+  const pivotX=anchor?.x??(main.length?positions.get(main[0])?.x:LEFT);
+  for(let i=0;i<nearInputs.length;i++){
+    const pair=Math.floor(i/2)+1;
+    const sign=i%2===0?-1:1;
+    let x=Math.max(LEFT,pivotX+sign*pair*228);
+    const y=TOP+(i%3)*13;
+    // Avoid stacking two feeds on the same root position.
+    while([...positions.values()].some(p=>Math.abs(p.x-x)<W*.83 && Math.abs(p.y-y)<H*.85))x+=215;
+    positions.set(nearInputs[i],{x,y,w:W,h:H,depth:0});
+  }
+  farExtra.forEach((id,i)=>{
+    const x=leftSide+(i%2)*214+(i%4===3?12:0);
+    const y=TOP+Math.floor(i/2)*130+(i%2)*53+stageOf(state.nodeMap.get(id))*18;
+    positions.set(id,{x,y,w:W,h:H,depth:0});
+    maxDepth=Math.max(maxDepth,Math.ceil((y-TOP)/VERTICAL));
+  });
+  const layers=[];
+  for(let i=0;i<6;i++){
+    const group=[...positions.keys()].filter(id=>stageOf(state.nodeMap.get(id))===i);
+    if(!group.length)continue;
+    const y=Math.min(...group.map(id=>positions.get(id).y));
+    layers.push({index:i,label:STAGES[i].label,y:Math.max(40,y-40),count:group.length});
+  }
+  // Restore user drag positions; ensure the SVG bounds include displaced nodes.
+  for(const [id,pos] of state.treeDragOverrides||[]){
+    const current=positions.get(id);
+    if(current)positions.set(id,{...current,x:Math.max(18,pos.x),y:Math.max(30,pos.y)});
+  }
+  const maxX=Math.max(1000,...[...positions.values()].map(p=>p.x+p.w+85));
+  const maxY=Math.max(480,...[...positions.values()].map(p=>p.y+p.h+110));
+  return {positions,layers,width:maxX,height:maxY,visible};
+}
+function edgeCurve(e,positions,backbone){
+  const a=positions.get(String(e.from_index)),b=positions.get(String(e.to_index));
+  if(!a||!b)return "";
+  const idA=String(e.from_index),idB=String(e.to_index);
+  const forwardParent=state.treeData.parent.get(idB)===idA;
+  const reverseParent=state.treeData.parent.get(idA)===idB;
+  let p=reverseParent?b:a,q=reverseParent?a:b;
+  // Draw the spine from ancestor to descendant, while retaining original relation in the edge tooltip.
+  if(backbone && (forwardParent||reverseParent)){
+    const sx=p.x+p.w/2,sy=p.y+p.h;
+    const ex=q.x+q.w/2,ey=q.y;
+    if(ey>=sy){const delta=Math.max(26,(ey-sy)*.47);
+      return `M${sx} ${sy} C${sx} ${sy+delta} ${ex} ${ey-delta} ${ex} ${ey}`;
+    }
+  }
+  // Cross-link: route around the outside of cards; suppress by default.
+  const sx=a.x+a.w,sy=a.y+a.h*.56,ex=b.x+b.w,ey=b.y+b.h*.50;
+  const x=Math.max(sx,ex)+47+(Math.abs(sy-ey)%4)*10;
+  return `M${sx} ${sy} C${x} ${sy} ${x} ${ey} ${ex} ${ey}`;
+}
+function initializeTreeForFocus(nodes,edges){
+  const ctx=treeContext();
+  state.treeData=treeParentData(nodes,edges);
+  if(state.treeContextKey!==ctx){
+    state.treeContextKey=ctx;
+    readTreeOverrides();
+    defaultTreeCollapse();
+  }
+}
+function restoreVisibleAncestors(id){
+  let changed=false;
+  const parent=state.treeData?.parent;
+  if(!parent)return false;
+  let child=String(id),ancestor=parent.get(child),safety=0;
+  while(ancestor && safety++<500){
+    if(state.treeCollapsed.has(ancestor)){state.treeCollapsed.delete(ancestor);changed=true}
+    const siblings=state.treeData.children.get(ancestor)||[];
+    if(state.treeSiblingLimit!==Infinity &&
+       siblings.indexOf(child)>=(state.treeSiblingLimit||5) &&
+       !state.treeExpandedParents.has(ancestor)){
+      state.treeExpandedParents.add(ancestor);changed=true;
+    }
+    child=ancestor;ancestor=parent.get(ancestor);
+  }
+  return changed;
+}
+function applyNodeDrag(group,id){
+  let drag=null;
+  const mapId=String(id);
+  group.addEventListener("pointerdown",e=>{
+    if(e.button!==0||e.target.closest(".tree-toggle"))return;
+    const p=state.layout?.positions?.get(mapId);if(!p)return;
+    e.stopPropagation();
+    drag={sx:e.clientX,sy:e.clientY,x:p.x,y:p.y,moved:false};
+    try{group.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  group.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const dx=(e.clientX-drag.sx)/state.zoom,dy=(e.clientY-drag.sy)/state.zoom;
+    if(!drag.moved&&Math.hypot(dx,dy)<3)return;
+    drag.moved=true;group.classList.add("dragging");
+    const p=state.layout.positions.get(mapId);
+    p.x=Math.max(20,drag.x+dx);p.y=Math.max(26,drag.y+dy);
+    // Grow the scrollable SVG bounds when a node is dragged beyond its old edge.
+    if(p.x+p.w+100>state.layout.width || p.y+p.h+110>state.layout.height){
+      state.layout.width=Math.max(state.layout.width,p.x+p.w+110);
+      state.layout.height=Math.max(state.layout.height,p.y+p.h+120);
+      $("graphSvg").setAttribute("viewBox",`0 0 ${state.layout.width} ${state.layout.height}`);
+      setZoom(state.zoom);
+    }
+    group.setAttribute("transform",`translate(${p.x} ${p.y})`);
+    for(const el of $("graphSvg").querySelectorAll(".edge-path,.edge-hit")){
+      if(el.dataset.a!==mapId && el.dataset.b!==mapId)continue;
+      const e=state.allVisibleEdges.find(x=>x.__edgeKey===el.dataset.edge);
+      if(e)el.setAttribute("d",edgeCurve(e,state.layout.positions,state.treeData.parentEdge.get(
+          state.treeData.parent.has(String(e.to_index))?String(e.to_index):String(e.from_index))===e));
+    }
+  });
+  const finish=()=>{
+    if(!drag)return;
+    if(drag.moved){
+      state.treeDragSkipClick=true;
+      const p=state.layout.positions.get(mapId);
+      state.treeDragOverrides.set(mapId,{x:p.x,y:p.y});saveTreeOverrides();
+      toast("节点已移动，已尝试记住当前位置（可点击「恢复布局」重排）");
+      setTimeout(()=>{state.treeDragSkipClick=false},100);
+    }
+    drag=null;group.classList.remove("dragging");
+  };
+  ["pointerup","pointercancel","lostpointercapture"].forEach(evt=>group.addEventListener(evt,finish));
+}
+function layoutGraph(nodes,edges){
+  // Compatibility wrapper; the active v2 tree uses layoutGraphV2 below.
+  const data=treeParentData(nodes,edges);
+  return layoutForest(nodes,edges,data,visibleTreeIds(data));
+}
+function svg(tag,attrs={},text=null){
+  const el=document.createElementNS(SVG_NS,tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+  if(text!=null)el.textContent=text;
+  return el;
+}
+function shortGraphTitle(n){
+  let name=n.name||n.property||n.type||n.index;
+  if(name.length>25)return name.slice(0,22)+"…";
+  return name;
+}
+function formatNodeValue(n){
+  if(n.value!=null)return `${n.value} ${typeof n.unit==="object"?(n.unit.symbol||""):(n.unit||"")}`.trim();
+  if(n.value_text)return trim(n.value_text,21);
+  if(n.recipe_summary)return trim(n.recipe_summary,22);
+  if(n.process_kind)return trim(n.process_kind,23);
+  return trim(n.property||n.method||n.function||"",24);
+}
+function renderGraph(resetZoom=false){
+  if(!state.graph)return;
+  const svgEl=$("graphSvg");svgEl.replaceChildren();
+  const focus=getFocusNodes(),term=$("nodeSearch").value.trim().toLowerCase();
+  const nodes=[...focus].map(id=>state.nodeMap.get(id)).filter(Boolean);
+  const allEdges=state.edgeList.filter(e=>isBusinessEdge(e)&&
+    focus.has(String(e.from_index))&&focus.has(String(e.to_index)));
+  initializeTreeForFocus(nodes,allEdges);
+  const visible=visibleTreeIds(state.treeData);
+  const layout=layoutForest(nodes,allEdges,state.treeData,visible);
+  state.layout=layout;state.visibleIds=visible;
+  const treeEdges=allEdges.filter(e=>{
+    const a=String(e.from_index),b=String(e.to_index);
+    return (state.treeData.parentEdge.get(a)===e||state.treeData.parentEdge.get(b)===e);
+  });
+  const visibleEdges=allEdges.filter(e=>visible.has(String(e.from_index))&&visible.has(String(e.to_index)));
+  const spine=new Set(treeEdges.map(e=>e.__edgeKey));
+  const displayedEdges=visibleEdges.filter(e=>spine.has(e.__edgeKey)||state.treeSecondary||
+    (e.type==="投入"&&stageOf(state.nodeMap.get(String(e.from_index)))===0&&
+     stageOf(state.nodeMap.get(String(e.to_index)))===1));
+  state.allVisibleEdges=displayedEdges;
+  svgEl.setAttribute("viewBox",`0 0 ${layout.width} ${layout.height}`);
+  const defs=svg("defs");
+  const arrow=svg("marker",{id:"arrow",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"4",markerHeight:"4",orient:"auto-start-reverse"});
+  arrow.append(svg("path",{d:"M 0 1 L 9 5 L 0 9 z",fill:"#628a9e",opacity:".75"}));
+  defs.append(arrow);svgEl.append(defs);
+  // Guide labels, no aligned grids. Nodes are positioned by parent/child tree width.
+  const guideLayer=svg("g",{id:"treeGuides"});svgEl.append(guideLayer);
+  for(const layer of layout.layers){
+    guideLayer.append(svg("text",{x:30,y:layer.y-10,class:"tree-level-guide"},layer.label));
+  }
+  const links=svg("g",{id:"graphLinks"});svgEl.append(links);
+  for(const e of displayedEdges){
+    const base=spine.has(e.__edgeKey),d=edgeCurve(e,layout.positions,base);
+    if(!d)continue;
+    const common={d,"data-edge":e.__edgeKey,"data-a":String(e.from_index),"data-b":String(e.to_index)};
+    const hit=svg("path",{...common,fill:"none",stroke:"transparent","stroke-width":"17",class:"edge-hit","pointer-events":"stroke"});
+    const path=svg("path",{...common,class:"edge-path "+(base?"tree-backbone":"tree-secondary"),
+      ...(base?{}:{"stroke-dasharray":"5 7"})});
+    path.append(svg("title",{},`${state.nodeMap.get(String(e.from_index))?.name||e.from_index} — ${e.type} → ${state.nodeMap.get(String(e.to_index))?.name||e.to_index}`));
+    const click=ev=>{ev.stopPropagation();selectEdge(e)};
+    hit.addEventListener("click",click);path.addEventListener("click",click);
+    links.append(hit,path);
+  }
+  const nodeLayer=svg("g",{id:"graphNodes"});svgEl.append(nodeLayer);
+  for(const id of visible){
+    const n=state.nodeMap.get(id),p=layout.positions.get(id);if(!n||!p)continue;
+    const color=NODES[n.type]||{color:"#e9eef3",stroke:"#99aab5"};
+    const group=svg("g",{class:"node-group",role:"button",tabindex:"0","data-node":id,
+      transform:`translate(${p.x} ${p.y})`});
+    group.append(svg("rect",{class:"body",x:0,y:0,width:p.w,height:p.h,rx:13,fill:color.color,stroke:color.stroke}));
+    group.append(svg("rect",{x:0,y:0,width:6,height:p.h,rx:3,fill:color.stroke}));
+    group.append(svg("text",{class:"g-node-title",x:15,y:22},trim(shortGraphTitle(n),23)));
+    group.append(svg("text",{class:"g-node-meta",x:15,y:42},trim(n.type,15)));
+    group.append(svg("text",{class:"g-node-value",x:15,y:61},trim(formatNodeValue(n),26)));
+    group.append(svg("title",{},`${n.name||id}\n${n.type}\n${pretty(n.property||n.value||n.recipe_summary||"")}`));
+    const children=state.treeData.children.get(id)||[];
+    if(children.length){
+      const collapsed=state.treeCollapsed.has(id);
+      const extraVisible=children.length>(state.treeSiblingLimit||5)&&!state.treeExpandedParents?.has(id)&&state.treeSiblingLimit!==Infinity;
+      const cir=svg("circle",{class:"tree-toggle",cx:p.w-17,cy:17,r:11,fill:collapsed?"#16818d":"#59879a"});
+      const sym=svg("text",{class:"tree-toggle-text",x:p.w-17,y:21,"text-anchor":"middle"},collapsed?"+":"−");
+      const toggle=ev=>{ev.stopPropagation();
+        if(state.treeCollapsed.has(id))state.treeCollapsed.delete(id);
+        else if(extraVisible){state.treeExpandedParents.add(id)}
+        else state.treeCollapsed.add(id);
+        renderGraph(true);if(state.layout.positions.has(id))scrollGraphToNode(id);
+      };
+      cir.addEventListener("pointerdown",e=>e.stopPropagation());cir.addEventListener("click",toggle);
+      group.append(cir,sym);
+      if(collapsed||extraVisible){
+        const hidden=collapsed?children.length:children.length-(state.treeSiblingLimit||5);
+        group.append(svg("text",{class:"tree-branch-count",x:p.w-25,y:70,"text-anchor":"end"},`+${hidden} 分支`));
+      }
+    }
+    group.addEventListener("click",ev=>{
+      ev.stopPropagation();if(state.treeDragSkipClick)return;selectNode(n.index);
+    });
+    group.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){
+      ev.preventDefault();selectNode(id);
+    }});
+    group.addEventListener("mouseenter",()=>markNeighborEdges(id,true));
+    group.addEventListener("mouseleave",()=>markNeighborEdges(id,false));
+    applyNodeDrag(group,id);nodeLayer.append(group);
+  }
+  if(resetZoom){
+    requestAnimationFrame(()=>{
+      const viewport=$("graphViewport");
+      const desired=Math.min(.92,Math.max(.65,(viewport.clientWidth-24)/layout.width));
+      setZoom(desired);viewport.scrollTop=0;
+      const sample=state.sample!=="all"?state.sample:(nodes.find(n=>n.type==="实验样品")?.index);
+      if(sample&&layout.positions.has(String(sample))){
+        const p=layout.positions.get(String(sample));
+        viewport.scrollLeft=Math.max(0,(p.x+p.w/2)*state.zoom-viewport.clientWidth/2);
+        viewport.scrollTop=0;
+      }
+    });
+  }else setZoom(state.zoom);
+  const hits=nodes.filter(n=>((n.name||"")+" "+(n.property||"")+" "+(n.value??"")).toLowerCase().includes(term)).length;
+  $("graphFootnote").textContent=`树状图显示 ${visible.size}/${nodes.length} 个知识节点、${displayedEdges.length}/${allEdges.length} 条业务边；`+
+    `点击节点右上角 ＋/− 展开子树，拖动节点可调整位置。`+
+    (state.treeSecondary?" 跨支关系已显示。":" 为减少交叉，跨支关系已隐藏，可一键显示。")+
+    (term?` 搜索命中 ${hits} 项。`:"");
+  $("secondaryBtn").textContent=state.treeSecondary?"跨支关系：显示":"跨支关系：隐藏";
+  paintGraphSelection();
+}
+function markNeighborEdges(id,hover){
+  const edges=$("graphSvg").querySelectorAll(".edge-path");
+  for(const line of edges){
+    const match=line.dataset.a===id||line.dataset.b===id;
+    line.classList.toggle("active",hover&&match);
+    line.classList.toggle("dimmed",hover&&!match);
+  }
+}
+function paintGraphSelection(){
+  const selected=state.selected;
+  let nodeids=new Set();
+  if(selected?.kind==="node")nodeids.add(String(selected.id));
+  if(selected?.kind==="edge"){nodeids.add(String(selected.item.from_index));nodeids.add(String(selected.item.to_index))}
+  if(selected?.kind==="issue")for(const id of selected.item.related_indices||[])nodeids.add(String(id));
+  const query=$("nodeSearch").value.toLowerCase().trim();
+  for(const group of $("graphSvg").querySelectorAll(".node-group")){
+    const id=group.dataset.node,n=state.nodeMap.get(id);
+    group.classList.toggle("selected",nodeids.has(id));
+    group.classList.toggle("search-hit",Boolean(query)&&(
+      (n?.name||"").toLowerCase().includes(query)||
+      (n?.property||"").toLowerCase().includes(query)||
+      String(n?.value??"").includes(query)
+    ));
+  }
+  for(const edge of $("graphSvg").querySelectorAll(".edge-path")){
+    edge.classList.toggle("active",selected?.kind==="edge"&&edge.dataset.edge===selected.id);
+  }
+}
+function setZoom(scale){
+  if(!state.layout)return;
+  state.zoom=Math.max(.25,Math.min(2.8,scale));
+  const el=$("graphSvg");
+  el.style.width=Math.round(state.layout.width*state.zoom)+"px";
+  el.style.height=Math.round(state.layout.height*state.zoom)+"px";
+}
+function fitWidth(){
+  if(!state.layout)return;
+  const view=$("graphViewport");
+  setZoom(Math.min(1.07,(view.clientWidth-8)/state.layout.width));
+  view.scrollLeft=0;
+}
+function scrollGraphToNode(id){
+  const p=state.layout?.positions?.get(String(id));
+  if(!p)return;
+  const viewport=$("graphViewport");
+  const x=(p.x+p.w/2)*state.zoom, y=(p.y+p.h/2)*state.zoom;
+  viewport.scrollTo({left:Math.max(0,x-viewport.clientWidth/2),
+                    top:Math.max(0,y-viewport.clientHeight*.33),behavior:"smooth"});
+}
+function selectFirstSearchHit(){
+  const term=$("nodeSearch").value.trim().toLowerCase();
+  if(!term)return;
+  const n=(state.graph.nodes||[]).find(x=>!isEvidence(x)&&
+    ((x.name||"").toLowerCase().includes(term)||(x.property||"").toLowerCase().includes(term)));
+  if(n){
+    if(!getFocusNodes().has(String(n.index))){
+      state.sample="all";$("sampleSelect").value="all";renderGraph(true);
+    }
+    if(restoreVisibleAncestors(n.index))renderGraph(true);
+    selectNode(n.index);
+  }else toast("没有找到匹配节点");
+}
+function uniqueLocs(locations){
+  const seen=new Set(), out=[];
+  for(const l of locations){
+    const start=Number(l.start),end=Number(l.end||l.start);
+    if(!Number.isInteger(start)||start<1||!Number.isInteger(end)||end<start)continue;
+    const key=`${start}-${end}`;
+    if(seen.has(key))continue;
+    seen.add(key);out.push({...l,start,end});
+  }
+  return out.sort((a,b)=>a.start-b.start);
+}
+function locForParagraphId(pid,caption=""){
+  const para=state.paragraphMap.get(String(pid));
+  if(para&&para.start_line)return {start:para.start_line,end:para.end_line||para.start_line,
+                                 ref:pid,label:caption||para.section||pid};
+  for(const ev of state.evidenceMap.values()){
+    const source=ev.source||{};
+    if(source.paragraph_id===pid&&source.line_start){
+      return {start:source.line_start,end:source.line_end||source.line_start,
+              ref:pid,label:caption||ev.name||pid,excerpt:source.text_excerpt||""};
+    }
+  }
+  return null;
+}
+function locForEvidenceNode(n){
+  if(!n)return [];
+  const src=n.source||{};
+  const para=src.paragraph_id?locForParagraphId(src.paragraph_id,n.name||"") : null;
+  const line=Number(src.line_start||n.line_start);
+  return [para || (line ? {start:line,end:Number(src.line_end||line),
+            label:n.name||src.section||"原文证据", excerpt:src.text_excerpt||""} : null)].filter(Boolean);
+}
+function locsForNode(id){
+  const refs=evidenceForNode(id);
+  let locations=[];
+  for(const item of refs){
+    locations.push(...locForEvidenceNode(item.node).map(loc=>({...loc, ref:item.ref,direct:item.direct})));
+  }
+  const n=state.nodeMap.get(String(id));
+  for(const pid of n?.paragraph_refs||n?.evidence_paragraph_refs||[]){
+    let l=locForParagraphId(pid);if(l)locations.push(l);
+  }
+  return uniqueLocs(locations);
+}
+function locsForEdge(edge){
+  let locations=[];
+  for(const ev of evidenceForEdge(edge))locations.push(...locForEvidenceNode(ev.node));
+  return uniqueLocs(locations);
+}
+function locsForIssue(issue){
+  let locations=[];
+  for(const pid of [...(issue.evidence_paragraph_refs||[]),...(issue.affected_paragraph_refs||[])]){
+    const p=locForParagraphId(pid);if(p)locations.push(p);
+  }
+  for(const line of issue.evidence_lines||[])locations.push({start:line,end:line,label:"报告证据行"});
+  for(const row of issue.reported_values||[]){
+    for(const line of [row.source_line,...(row.source_lines||[])].filter(Boolean)){
+      locations.push({start:line,end:line,label:"报告值："+pretty(row.value)});
+    }
+  }
+  return uniqueLocs(locations);
+}
+
+// The Markdown parser often stores a 1,200–2,000 character paragraph on ONE
+// physical line. Line ranges are only coarse anchors, never highlight ranges.
+// Prefer explicit quote spans when present; otherwise select the best original
+// sentence using reported numeric values and property/subject terms.
+const PROPERTIES={
+  ionic_conductivity:["ionic conductivity","ionic conductivities","conductivity","电导率"],
+  transference_number:["transfer number","transference number","migration number","t_{","锂离子迁移数"],
+  uptake:["liquid electrolyte uptake","electrolyte uptake","absorption","uptake","n-butanol"],
+  mass_ratio:["PVDF-HFP","LATP","100:","mass ratio","wt%"],
+  recipe:["PVDF-HFP","LATP","100:","ratio","content"],
+  capacity:["capacity","mAh","c-rate","discharge"],
+  voltage:["voltage","electrochemical window","LSV"],
+  synthesis:["preparation","immersed","stirred","solution","membrane"]
+};
+function sentenceOffsets(line){
+  const spans=[];let start=0;
+  const take=(end)=>{
+    let a=start,b=end;
+    while(a<b && /\s/.test(line[a]))a++;
+    while(b>a && /\s/.test(line[b-1]))b--;
+    if(b>a)spans.push({start:a,end:b,text:line.slice(a,b)});
+    start=end;
+  };
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(!".!?。？！".includes(ch))continue;
+    if(ch==="."&&/\d/.test(line[i-1]||"")&&/\d/.test(line[i+1]||""))continue;
+    if(i+1<line.length && !/\s/.test(line[i+1]))continue;
+    // Avoid an end inside common abbreviations in extracted articles.
+    const left=line.slice(Math.max(0,i-6),i+1).toLowerCase();
+    if(/(?:\bfig|\bdr|\bet al|\beq|\bvs|\betc)\.$/.test(left))continue;
+    take(i+1);
+  }
+  if(start<line.length)take(line.length);
+  return spans.length?spans:[{start:0,end:line.length,text:line}];
+}
+function numberVariants(number){
+  const num=Number(number);if(!Number.isFinite(num))return [];
+  const vals=new Set([String(number),String(num)]);
+  if(num!==0 && Math.abs(num)<.1){
+    for(let exp=-8;exp<=0;exp++){
+      const coefficient=num/Math.pow(10,exp);
+      if(Math.abs(coefficient)<1||Math.abs(coefficient)>=100)continue;
+      const s=String(Number(coefficient.toPrecision(6)));
+      if(s.length>=3)vals.add(s);
+    }
+  }
+  return [...vals].filter(x=>x!=="0"&&x.length>=3).sort((a,b)=>b.length-a.length);
+}
+function containsNumeric(text,numberString){
+  const pos=text.indexOf(numberString);
+  if(pos<0)return false;
+  const prev=text[pos-1]||" ",next=text[pos+numberString.length]||" ";
+  const after=text[pos+numberString.length+1]||" ";
+  const before=text[pos-2]||" ";
+  // A trailing full stop ends a sentence; only reject '.' when it extends a number.
+  return !/\d/.test(prev)&&!/\d/.test(next)&&
+    !(next==="."&&/\d/.test(after))&&!(prev==="."&&/\d/.test(before));
+}
+function relevantIssueValues(issue,lineNo){
+  return (issue.reported_values||[]).filter(v=>{
+    const lines=[v.source_line,...(v.source_lines||[])].filter(x=>x!=null).map(Number);
+    return lines.includes(Number(lineNo));
+  }).map(v=>v.value).filter(v=>v!==undefined&&v!==null);
+}
+function evidenceHints(selected,lineNo){
+  const item=selected?.item||{};
+  const key=(item.issue_type||item.property||item.name||item.type||"").toLowerCase();
+  const keywords=[];
+  const push=v=>{if(v && typeof v==="string" && !keywords.includes(v.toLowerCase()))keywords.push(v.toLowerCase())};
+  for(const [kind,terms] of Object.entries(PROPERTIES))if(key.includes(kind)||
+      (kind==="transference_number"&&key.includes("transference"))||
+      (kind==="recipe"&&key.includes("ratio"))){
+    terms.forEach(push);
+  }
+  if(selected?.kind==="issue"){
+    if(key.includes("ionic_conductivity"))PROPERTIES.ionic_conductivity.forEach(push);
+    if(key.includes("transference"))PROPERTIES.transference_number.forEach(push);
+    if(key.includes("uptake"))PROPERTIES.uptake.forEach(push);
+    if(key.includes("ratio"))PROPERTIES.mass_ratio.forEach(push);
+  }
+  const identifiers=[];
+  const nodeCandidates=selected?.kind==="edge" ?
+    [state.nodeMap.get(String(item.from_index)),state.nodeMap.get(String(item.to_index))]:[item];
+  for(const n of nodeCandidates){
+    if(!n)continue;
+    const name=String(n.name||"");
+    const matches=name.match(/\bGPE[-_ ]?\d+\b|\bPVDF[-–]HFP\b|\bLATP\b|\bLiPF6\b/gi)||[];
+    matches.forEach(v=>{if(!identifiers.includes(v.toLowerCase()))identifiers.push(v.toLowerCase())});
+    if(n.property)push(n.property.replaceAll("_"," "));
+    if(n.method)push(n.method);
+  }
+  const values=selected?.kind==="issue"?relevantIssueValues(item,lineNo):
+    (item.value!==undefined&&item.value!==null?[item.value]:[]);
+  if(selected?.kind==="edge"&&item.mass_ratio_part!==undefined)values.push(item.mass_ratio_part);
+  return {keywords,identifiers,numbers:[...new Set(values.flatMap(numberVariants))]};
+}
+function pickEvidenceSentence(line,lineNo,selected,loc){
+  const hints=evidenceHints(selected,lineNo);
+  const sentences=sentenceOffsets(line);
+  let best=null;
+  for(const sent of sentences){
+    const lower=sent.text.toLowerCase();let numericHit="",keywordHit="",identifierHit="";
+    for(const t of hints.numbers)if(containsNumeric(sent.text,t)){
+      numericHit=t;break;
+    }
+    for(const t of hints.keywords)if(lower.includes(t)){
+      if(t.length>(keywordHit||"").length)keywordHit=t;
+    }
+    for(const t of hints.identifiers)if(lower.includes(t)){
+      identifierHit=t;break;
+    }
+    let score=(numericHit?100:0)+(keywordHit?25:0)+(identifierHit?8:0);
+    const quote=loc.excerpt||loc.quote||"";
+    if(quote && quote.length>12 && quote.length<260 && lower.includes(quote.toLowerCase()))score+=160;
+    // Exact numeric value and property in the same sentence outrank generic mentions.
+    if(numericHit&&keywordHit)score+=25;
+    if(score>0 && (!best || score>best.score || (score===best.score && sent.text.length<best.text.length))){
+      best={...sent,score,numericHit,keywordHit,identifierHit};
+    }
+  }
+  if(!best){
+    // A line number alone does not prove a sentence. Suggest the shortest
+    // nontrivial sentence rather than highlighting the whole paragraph.
+    const candidate=sentences.filter(s=>s.text.length>25).sort((a,b)=>a.text.length-b.text.length)[0]||sentences[0];
+    best={...candidate,score:0,numericHit:"",keywordHit:"",identifierHit:""};
+  }
+  const match=best.numericHit||best.keywordHit||best.identifierHit||"";
+  let termStart=-1;
+  if(match){termStart=best.text.toLowerCase().indexOf(match.toLowerCase())}
+  const span=termStart>=0?{start:best.start+termStart,end:best.start+termStart+match.length}:null;
+  return {line:lineNo,start:best.start,end:best.end,text:best.text,
+          score:best.score,termRange:span,
+          precision:best.score>=100?"数值匹配":best.score>0?"关键词匹配":"候选句·待确认"};
+}
+function exactEvidenceSpans(locs,selected){
+  const md=state.sourceLines||[],results=[];
+  for(const loc of locs){
+    if(!Number.isInteger(loc.start)||loc.start<1||loc.start>md.length)continue;
+    const stop=Math.min(md.length,loc.end||loc.start,loc.start+8);
+    let best=null;
+    for(let lineNo=loc.start;lineNo<=stop;lineNo++){
+      const raw=md[lineNo-1]||"";if(!raw.trim())continue;
+      const selectedSentence=pickEvidenceSentence(raw,lineNo,selected,loc);
+      if(!best||selectedSentence.score>best.score){best={...selectedSentence,source:loc}}
+    }
+    if(best)results.push(best);
+  }
+  const unique=new Set();
+  return results.filter(m=>{const k=`${m.line}:${m.start}:${m.end}`;
+    if(unique.has(k))return false;unique.add(k);return true;
+  }).sort((a,b)=>a.line-b.line||a.start-b.start);
+}
+
+function highlightLocations(locs){
+  state.highlighting=uniqueLocs(locs);
+  state.preciseMatches=exactEvidenceSpans(state.highlighting,state.selected);
+  state.activeLocator=0;
+  // A contradiction is a small set of claims: show those sentences first.
+  // The entire original Markdown remains one click away.
+  state.sourceView=state.preciseMatches.length?"evidence":"full";
+  renderSource();updateSourceButtons();
+  if(state.preciseMatches.length)jumpLocation(0);
+  else toast("未找到可定位的原文句子；请检查 Evidence 和索引",true);
+}
+function jumpLocation(idx){
+  if(!state.preciseMatches?.length)return;
+  state.activeLocator=Math.min(Math.max(0,idx),state.preciseMatches.length-1);
+  const m=state.preciseMatches[state.activeLocator];
+  const container=$("sourceScroller");
+  container.querySelectorAll(".evidence-current,.excerpt-card.current").forEach(el=>{
+    el.classList.remove("evidence-current","current");
+  });
+  let target=state.sourceView==="evidence"?
+    container.querySelector(`.excerpt-card[data-evidence-index="${state.activeLocator}"]`):
+    container.querySelector(`[data-evidence-index="${state.activeLocator}"].evidence-mark`);
+  if(!target)target=container.querySelector(`.mdline[data-line="${m.line}"]`);
+  if(target){
+    target.classList.add(state.sourceView==="evidence"?"current":"evidence-current");
+    target.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+}
+function selectNode(id){
+  const n=state.nodeMap.get(String(id));if(!n)return;
+  if(!getFocusNodes().has(String(id))){
+    state.sample="all";$("sampleSelect").value="all";renderGraph(true);
+  }
+  if(restoreVisibleAncestors(id))renderGraph(true);
+  state.selected={kind:"node",id:String(id),item:n};
+  state.noteExpanded=false;
+  highlightLocations(locsForNode(id));renderSelection();paintGraphSelection();scrollGraphToNode(id);
+}
+function selectEdge(edge){
+  state.selected={kind:"edge",id:edge.__edgeKey,item:edge};
+  state.noteExpanded=false;
+  highlightLocations(locsForEdge(edge));renderSelection();paintGraphSelection();
+}
+function selectIssue(issue){
+  const id=issue.issue_id||"issue-1";
+  state.selected={kind:"issue",id,item:issue};
+  state.noteExpanded=false;
+  highlightLocations(locsForIssue(issue));renderSelection();paintGraphSelection();
+  if((issue.related_indices||[]).length){
+    const target=issue.related_indices.find(id=>state.nodeMap.has(String(id)));
+    if(target&&state.visibleIds.has(String(target)))scrollGraphToNode(target);
+  }
+}
+function renderSelection(){
+  const area=$("selectionArea"),selected=state.selected;
+  if(!selected){
+    area.innerHTML='<div class="details-title"><strong>选择左侧知识节点、关系或顶部矛盾</strong></div><div class="details-body">点击节点定位其证据；点击连线检查这条关系本身的证据。可标注正确 / 错误 / 待定并保存到单篇校验记录。</div>';
+    return;
+  }
+  const item=selected.item;
+  let title="",sub="",attributes={};
+  if(selected.kind==="node"){
+    title=item.name||item.index;sub=`${item.type||"节点"} · ${item.index}`;
+    attributes=Object.fromEntries(Object.entries(item).filter(([k])=>!["index","name","type","evidence_refs"].includes(k)));
+  }else if(selected.kind==="edge"){
+    const a=state.nodeMap.get(String(item.from_index)),b=state.nodeMap.get(String(item.to_index));
+    title=`${a?.name||item.from_index}  →  ${b?.name||item.to_index}`;
+    sub=`关系：${item.type} · ${selected.id}`;
+    attributes=Object.fromEntries(Object.entries(item).filter(([k])=>!["from_index","to_index","type","__edgeKey","evidence_refs"].includes(k)));
+  }else{
+    title=item.issue_id||"问题";
+    sub=`${item.severity||"review"} · ${item.issue_type||item.status||"待核验"}`;
+    attributes={description:item.description||item.summary||"—",status:item.status,
+                reported_values:item.reported_values, recommendation:item.recommendation};
+  }
+  const locs=state.preciseMatches||[];
+  const attrRows=Object.entries(attributes).filter(([k,v])=>v!==null&&v!==undefined&&v!=="")
+    .slice(0,7).map(([k,v])=>`<div><span class="details-key">${esc(k)}：</span>${esc(trim(pretty(v),170))}</div>`).join("");
+  const options=selected.kind==="issue"?
+    [["pending","未处理"],["resolved","已解决"],["needs_review","仍需复核"]]:
+    [["unreviewed","未核验"],["correct","正确"],["incorrect","错误"],["uncertain","不确定"]];
+  const existing=state.annotations.items?.[selected.kind+":"+selected.id]||{};
+  area.innerHTML=`
+    <div class="details-title"><div><strong>${esc(trim(title,140))}</strong>
+      <div class="details-key" style="font-size:11px;margin-top:3px">${esc(sub)}</div></div>
+      <button class="small" id="detailCopyId">复制 ID</button></div>
+    <div class="details-body">${attrRows||'<span class="details-key">没有附加属性</span>'}</div>
+    <div class="evidence-jumps" id="evidenceJumps">
+      ${locs.length?locs.slice(0,30).map((loc,i)=>
+        `<button data-loc="${i}" title="${esc(loc.text||"")}">第 ${loc.line} 行 · ${esc(loc.precision)}</button>`).join("") :
+        '<span style="font-size:11px;color:#a45d36">无定位信息；请核对原文证据映射</span>'}
+    </div>
+    <div class="annotation-box ${state.noteExpanded?"expanded":""}" id="annotationBox">
+      <div class="annotation-row"><label for="annotationStatus">人工核验</label>
+        <select id="annotationStatus">
+        ${options.map(([v,l])=>`<option value="${v}" ${existing.status===v?"selected":""}>${l}</option>`).join("")}
+        </select>
+        <button class="small" id="toggleNoteBtn">备注 ${state.noteExpanded?"−":"＋"}</button>
+        <button class="small primary" id="saveAnnotationBtn">保存标注</button>
+        <span class="details-key" id="annotatedTime">${existing.updated_at?"已记录":""}</span>
+      </div>
+      <textarea id="annotationNote" class="annotation-note" placeholder="说明核验依据、修改建议、PDF 页码或冲突处理结果...">${esc(existing.note||"")}</textarea>
+    </div>`;
+  area.querySelector("#detailCopyId").onclick=()=>copyText(selected.id);
+  for(const b of area.querySelectorAll("[data-loc]"))b.onclick=()=>jumpLocation(Number(b.dataset.loc));
+  area.querySelector("#toggleNoteBtn").onclick=()=>{
+    const note=area.querySelector("#annotationBox");
+    state.noteExpanded=!state.noteExpanded;note.classList.toggle("expanded",state.noteExpanded);
+  };
+  area.querySelector("#saveAnnotationBtn").onclick=saveAnnotation;
+}
+async function copyText(s){
+  try{await navigator.clipboard.writeText(s);toast("已复制 ID")}catch(_){toast("复制失败，可手动选择")}
+}
+async function saveAnnotation(){
+  const selected=state.selected;if(!selected)return;
+  const status=$("annotationStatus").value,note=$("annotationNote").value;
+  try{
+    let annotations;
+    if(state.server&&!state.manualPapers.has(state.paperKey)){
+      const res=await fetch("/api/annotation",{
+        method:"POST",headers:{"Content-Type":"application/json",
+          "X-PolyLitKG-Review":"local-review-v1"},
+        body:JSON.stringify({key:state.paperKey,item_type:selected.kind,
+                              item_id:selected.id,status,note})
+      });
+      annotations=await res.json();
+      if(!res.ok)throw Error(annotations.error||res.statusText);
+    }else{
+      annotations=state.annotations;
+      annotations.items=annotations.items||{};
+      annotations.items[selected.kind+":"+selected.id]={
+        status,note,updated_at:new Date().toISOString()
+      };
+      try{localStorage.setItem("polylitkg_annotations_"+(state.payload.paper.storage_key||state.payload.paper.paper_id),
+                               JSON.stringify(annotations));}catch(_){toast("浏览器禁用本地存储，请及时导出记录",true)}
+    }
+    state.annotations=annotations;renderProgress();renderSelection();renderReport();toast("标注已保存（不改动原始图谱）");
+  }catch(err){toast("保存失败："+err.message,true)}
+}
+function exportAnnotations(asCsv){
+  if(!state.payload)return toast("请先载入文献",true);
+  const records=state.annotations.items||{};
+  const paper=state.payload.paper.paper_id;
+  let content,type,name;
+  if(asCsv){
+    const escCsv=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+    const rows=[["item_type","item_id","status","note","updated_at"]];
+    for(const [key,value] of Object.entries(records)){
+      const i=key.indexOf(":");rows.push([key.slice(0,i),key.slice(i+1),value.status,value.note,value.updated_at]);
+    }
+    content="\ufeff"+rows.map(row=>row.map(escCsv).join(",")).join("\r\n");
+    type="text/csv;charset=utf-8";name=paper+"_manual_review.csv";
+  }else{
+    content=JSON.stringify({
+      paper_id:paper,graph_path:state.payload.paper.graph_path,
+      generated_at:new Date().toISOString(),items:records
+    },null,2);
+    type="application/json;charset=utf-8";name=paper+"_manual_review.json";
+  }
+  const link=document.createElement("a");const url=URL.createObjectURL(new Blob([content],{type}));
+  link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function renderProgress(){
+  if(!state.payload)return;
+  const items=Object.values(state.annotations.items||{});
+  const count=items.filter(x=>x.status&&!["unreviewed","pending"].includes(x.status)).length;
+  $("progressPill").textContent=`已标注 ${count} 项 · 保存独立记录`;
+}
+function renderReport(){
+  const g=state.graph,review=state.review||{},issues=review.issues||[];
+  const evidence=g.nodes.filter(isEvidence),nonEvidence=g.nodes.filter(n=>!isEvidence(n));
+  const nonSupport=g.edges.filter(e=>e.type!=="支持"&&
+    !isEvidence(state.nodeMap.get(String(e.from_index)))&&
+    !isEvidence(state.nodeMap.get(String(e.to_index))));
+  $("statNodes").textContent=nonEvidence.length;
+  $("statEvidence").textContent=evidence.length;
+  $("statEdges").textContent=nonSupport.length;
+  $("statStatus").textContent=review.simulation?"状态：人工模拟 · 待科学核验":`状态：${trim(review.overall_status||"无质量报告",24)}`;
+  const high=issues.filter(i=>(i.severity||"").toLowerCase()==="high");
+  const summary=$("majorConflicts");summary.replaceChildren();
+  const txt=document.createElement("span");txt.style.fontSize="11px";txt.style.color="#7c8792";
+  txt.textContent=`待核验 ${issues.length} 项 · 高优先级 ${high.length} 项`;summary.append(txt);
+  for(const issue of high.slice(0,2)){
+    const btn=document.createElement("button");btn.className="high";
+    btn.textContent=`⚠ ${trim(issueCaption(issue),42)}`;
+    btn.title=issue.description||issue.summary||issue.issue_id;
+    btn.onclick=()=>selectIssue(issue);summary.append(btn);
+  }
+  const stats=[
+    ["图谱知识节点",nonEvidence.length],["业务关系",nonSupport.length],
+    ["证据节点（隐藏）",evidence.length],["质量问题",issues.length],
+    ["高优先级问题",high.length],["可用 Markdown 行",state.sourceLines.length],
+    ["抽取状态",review.simulation?"人工模拟":"待判断"]
+  ];
+  $("reportSummary").innerHTML=stats.map(([k,v])=>`<div class="item"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
+  const verification=review.verification_summary||null;
+  const describeStatus = v => v===true?"是":v===false?"否":v===null||v===undefined?"未提供":
+    ({passed:"已通过",failed:"未通过",not_checked:"未检查",not_completed:"尚未完成"}[v]||String(v));
+  if(verification){
+    const humanLabels=[
+      ["graph_structure","图谱结构"],
+      ["evidence_location","证据位置及原文摘录"],
+      ["scientific_paragraph_coverage","规划段落覆盖率（非事实召回率）"],
+      ["pdf_figure_fact_verification","PDF/图表事实核验"],
+      ["production_import_ready","允许正式入库"]
+    ];
+    $("reportCoverage").innerHTML=humanLabels.map(([field,label])=>{
+      const v=verification[field];
+      const result=field==="scientific_paragraph_coverage"&&typeof v==="number"
+        ?(v*100).toFixed(1)+"%":describeStatus(v);
+      return `<li><b>${esc(label)}</b>：${esc(result)}</li>`;
+    }).join("");
+    $("reportChecks").innerHTML=
+      `<li><b>模式：</b>${review.simulation===true?"离线模拟，非真实 LLM 抽取":review.simulation===false?"非模拟，但需独立审核":"未标明"}</li>`+
+      `<li><b>当前状态：</b>${esc(review.overall_status||"未提供")}</li>`+
+      `<li>详细校验日志在独立的 <code>*_audit.json</code> 中；结构通过≠科学事实正确。</li>`;
+  }else{
+    const coverage=review.coverage||[],checks=review.checks||[];
+    $("reportCoverage").innerHTML=coverage.length?coverage.map(x=>
+      `<li><b>${esc(x.area||x.component||x.name||"覆盖项")}</b> · ${esc(x.status||"待定")}<div>${esc(trim(x.notes||x.description||"",220))}</div></li>`
+    ).join(""):"<li>旧 Review 未提供覆盖明细</li>";
+    $("reportChecks").innerHTML=checks.length?checks.map(x=>
+      `<li><b>${esc(x.name||"检查")}</b> · ${esc(x.passed===true?"PASS":x.passed===false?"FAIL":x.status||"未提供结果")}</li>`
+    ).join(""):"<li>旧 Review 未提供检查明细</li>";
+  }
+  // Do not clip D: show *all* categories rather than a truncated JSON preview.
+  const gs=review.graph_statistics||{};
+  const metrics=[
+    ["节点分类",gs.node_statistics?.by_type],
+    ["关系分类",gs.edge_statistics?.by_type],
+    ["表征结果分类",gs.result_statistics?.by_property]
+  ];
+  $("reportStats").innerHTML=
+    `<li><b>全部节点：</b>${esc(gs.total_graph_nodes??"未提供")}</li>`+
+    `<li><b>全部关系：</b>${esc(gs.total_edges??"未提供")}</li>`+
+    metrics.map(([heading,values])=>
+      `<li><b>${esc(heading)}</b><div style="padding:4px 0 2px">${values&&Object.keys(values).length
+       ?Object.entries(values).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+         `<div style="display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted #e3e9ee;padding:2px 0"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`
+       ).join(""):"未提供"}</div></li>`
+    ).join("");
+  $("reportRawJson").textContent=JSON.stringify(review,null,2);
+  $("reportDescription").textContent=
+    `当前：${state.payload.paper.paper_id}。${review.notes||"顶部问题是报告提供的待核验项目，不代表自动纠错结论。"} 点击问题可高亮原文；数值冲突必须人工依据原文决定，不能自动平均。`;
+  const box=$("issuesList");box.replaceChildren();
+  const sorted=issues.map((issue,i)=>({
+    ...issue,issue_id:issue.issue_id||"issue-"+(i+1)
+  })).sort((a,b)=>severityNumber(a.severity)-severityNumber(b.severity));
+  if(!sorted.length){box.innerHTML='<div class="details-body">当前 Review 未列出问题；这不等于已经完成独立事实核验。仍可检查节点、关系和证据。</div>';return}
+  for(const issue of sorted){
+    const btn=document.createElement("button");
+    const severity=(issue.severity||"medium").toLowerCase();
+    btn.className="issue-card "+(severity==="high"?"high":severity==="low"?"low":"medium");
+    const desc=issue.description||issue.summary||"待人工核查";
+    btn.innerHTML=`<div class="issue-top"><span class="sev">${severity==="high"?"高优先级":severity==="medium"?"中优先级":"低优先级"}</span>
+    <span>${esc(issue.issue_id||"")}</span><span>· ${esc(issue.issue_type||"")}</span></div>
+    <div class="issue-description"><strong>${esc(issueCaption(issue))}</strong><div style="margin-top:3px">${esc(desc)}</div></div>
+    <div class="issue-locator">点击定位 ${locsForIssue(issue).length} 处原文位置 · ${esc((state.annotations.items||{})["issue:"+issue.issue_id]?.status||issue.status||"待核验")}</div>`;
+    btn.onclick=()=>{selectIssue(issue);$("reportDrawer").classList.remove("open")};
+    box.append(btn);
+  }
+}
+function severityNumber(s){return String(s||"").toLowerCase()==="high"?0:String(s||"").toLowerCase()==="medium"?1:2}
+function renderSource(){
+  const holder=$("sourceScroller"),text=state.payload?.markdown;
+  if(text===null||text===undefined){
+    holder.innerHTML='<div class="source-scroller-empty">找不到原文 Markdown。请从顶部「手动载入」选择对应的 .md 文件。</div>';
+    $("sourceStatus").textContent="原文不可用";return;
+  }
+  const lines=state.sourceLines,matches=state.preciseMatches||[];
+  const query=$("sourceSearch").value.trim().toLowerCase();
+  if(state.sourceView==="evidence"&&matches.length){
+    const body=document.createElement("div");body.className="source-excerpt-view";
+    const intro=document.createElement("div");intro.className="source-excerpt-intro";
+    const title=document.createElement("span");title.textContent=`本次定位到 ${matches.length} 条原文句子（不再整段高亮）`;
+    const context=document.createElement("button");context.className="small";context.textContent="查看完整 Markdown 上下文";
+    context.onclick=()=>{state.sourceView="full";renderSource();updateSourceButtons();jumpLocation(state.activeLocator||0)};
+    intro.append(title,context);body.append(intro);
+    matches.forEach((m,i)=>{
+      const card=document.createElement("section");card.className="excerpt-card";
+      card.dataset.evidenceIndex=String(i);
+      const head=document.createElement("div");head.className="excerpt-head";
+      const source=document.createElement("span");source.className="excerpt-source";source.textContent=`原文第 ${m.line} 行 · 证据 ${i+1}/${matches.length}`;
+      const tag=document.createElement("span");tag.className="excerpt-quality";tag.textContent=m.precision;
+      head.append(source,tag);card.append(head);
+      const bodyText=document.createElement("div");bodyText.className="excerpt-text";
+      const term=m.termRange,matchesLine=state.sourceLines[m.line-1]||"";
+      const a=term?term.start-m.start:-1,b=term?term.end-m.start:-1;
+      if(a>=0 && b>a && b<=m.text.length){
+        bodyText.append(document.createTextNode(m.text.slice(0,a)));
+        const highlight=document.createElement("em");highlight.textContent=m.text.slice(a,b);bodyText.append(highlight);
+        bodyText.append(document.createTextNode(m.text.slice(b)));
+      }else bodyText.textContent=m.text;
+      card.append(bodyText);
+      const actions=document.createElement("div");actions.className="excerpt-actions";
+      const open=document.createElement("button");open.textContent="在全文中查看这句话";
+      open.onclick=()=>{state.sourceView="full";renderSource();updateSourceButtons();jumpLocation(i)};
+      const copy=document.createElement("button");copy.textContent="复制句子";
+      copy.onclick=()=>copyText(m.text);
+      actions.append(open,copy);card.append(actions);
+      card.onclick=(event)=>{if(event.target.closest("button"))return;jumpLocation(i)};
+      body.append(card);
+    });
+    if(matches.some(m=>m.score===0)){
+      const note=document.createElement("div");note.className="excerpt-warning";
+      note.textContent="标为“候选句”的位置缺少可核对的精确摘录或数值，系统只推测句子边界；请打开全文或 PDF 人工确认，不能据此认定事实正确。";
+      body.append(note);
+    }
+    holder.replaceChildren(body);
+    $("sourceStatus").textContent=`证据句视图 · ${matches.length} 句 · 出自原始 Markdown（共 ${lines.length} 行）`;
+    $("sourceFootLeft").textContent="点击“在全文中查看”可切回整篇 MD；不会改写原文。";
+    updateSourceButtons();return;
+  }
+  const byLine=new Map();
+  matches.forEach((m,i)=>{if(!byLine.has(m.line))byLine.set(m.line,[]);
+    byLine.get(m.line).push({...m,index:i});
+  });
+  const fragment=document.createDocumentFragment();
+  for(let i=0;i<lines.length;i++){
+    const num=i+1,line=lines[i];
+    const el=document.createElement("div");el.className="mdline";el.dataset.line=String(num);
+    if(/^\s*#{1,6}\s+/.test(line))el.classList.add("is-heading");
+    if(/!\[[^\]]*\]\([^)]*\)/.test(line))el.classList.add("is-image");
+    if(/^\s*(```|~~~|<table|<\/table)/.test(line))el.classList.add("is-code");
+    const local=byLine.get(num)||[];
+    if(local.length)el.classList.add("has-evidence");
+    if(query&&line.toLowerCase().includes(query))el.classList.add("is-search");
+    const no=document.createElement("span");no.className="lineno";no.textContent=num;
+    const t=document.createElement("span");t.className="src-text";
+    const headingMatch=!state.raw?line.match(/^(\s*)#{1,6}\s+/):null;
+    const headingPrefix=headingMatch?headingMatch[0].length:0;
+    const shown=line.slice(headingPrefix);
+    let ranges=[];
+    for(const match of local){
+      const chosen=state.highlightMode==="term"&&match.termRange?match.termRange:match;
+      const start=Math.max(0,chosen.start-headingPrefix),end=Math.max(0,chosen.end-headingPrefix);
+      if(end>start)ranges.push({start,end,index:match.index});
+    }
+    ranges.sort((a,b)=>a.start-b.start);
+    let cursor=0;
+    for(const r of ranges){
+      if(r.end<=cursor)continue;
+      const start=Math.max(cursor,r.start),end=Math.min(shown.length,r.end);
+      if(start>cursor)t.append(document.createTextNode(shown.slice(cursor,start)));
+      if(end>start){
+        const mark=document.createElement("mark");mark.className="evidence-mark"+(state.highlightMode==="term"?" term-mark":"");
+        mark.dataset.evidenceIndex=String(r.index);mark.textContent=shown.slice(start,end);
+        t.append(mark);
+      }
+      cursor=Math.max(cursor,end);
+    }
+    if(cursor<shown.length)t.append(document.createTextNode(shown.slice(cursor)));
+    if(!ranges.length)t.textContent=shown;
+    el.append(no,t);fragment.append(el);
+  }
+  holder.replaceChildren(fragment);
+  $("sourceStatus").textContent=`全文 Markdown · ${lines.length} 行 · 精确高亮 ${matches.length} 处 · ${state.payload.paper.markdown_path||"手动上传"}`;
+  $("sourceFootLeft").textContent=`只高亮句子/关键词，不再把一个长段落当成一条证据。`;
+  updateSourceButtons();
+}
+window.addEventListener("DOMContentLoaded",initialize);
+</script>
+</body>
+</html>

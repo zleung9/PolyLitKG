@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PolyLitKG paper_kg_review.json (Review V2, compact)",
+  "description": "Only the final human-facing report. Detailed extraction/verification traces belong in a separate audit file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "paper_id", "input_file", "simulation", "overall_status",
+    "source_md_sha256", "graph_statistics", "verification_summary", "issues"
+  ],
+  "properties": {
+    "paper_id": {"type": "string", "minLength": 1},
+    "input_file": {"type": "string", "const": "paper_kg.json"},
+    "simulation": {"type": ["boolean", "null"]},
+    "overall_status": {"type": "string", "minLength": 1},
+    "source_md_sha256": {
+      "anyOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]
+    },
+    "graph_statistics": {
+      "type": "object",
+      "required": ["total_graph_nodes", "total_edges", "node_statistics", "edge_statistics", "result_statistics"],
+      "properties": {
+        "total_graph_nodes": {"type": "integer", "minimum": 0},
+        "total_edges": {"type": "integer", "minimum": 0},
+        "node_statistics": {"$ref": "#/$defs/type_counts"},
+        "edge_statistics": {"$ref": "#/$defs/type_counts"},
+        "result_statistics": {
+          "type": "object",
+          "required": ["by_property"],
+          "properties": {"by_property": {"$ref": "#/$defs/counts"}}
+        }
+      }
+    },
+    "verification_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["graph_structure", "evidence_location", "scientific_paragraph_coverage",
+                   "pdf_figure_fact_verification", "production_import_ready"],
+      "properties": {
+        "graph_structure": {"enum": ["passed", "failed", "not_checked"]},
+        "evidence_location": {"enum": ["passed", "failed", "not_checked"]},
+        "scientific_paragraph_coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "pdf_figure_fact_verification": {"enum": ["passed", "failed", "not_completed"]},
+        "production_import_ready": {"type": "boolean"}
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["issue_id", "severity", "issue_type", "description", "status"],
+        "properties": {
+          "issue_id": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["high", "medium", "low", "info"]},
+          "issue_type": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "status": {"type": "string"},
+          "evidence_paragraph_refs": {"type": "array", "items": {"type": "string"}},
+          "evidence_lines": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+          "reported_values": {"type": "array", "items": {"type": "object"}},
+          "related_indices": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "$defs": {
+    "counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "type_counts": {
+      "type": "object", "required": ["by_type"],
+      "properties": {"by_type": {"$ref": "#/$defs/counts"}}
+    }
+  }
+}
